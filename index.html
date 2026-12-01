@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EAP–EDSS Green City Analytics V1</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--bg:#eef3f5;--card:#fff;--ink:#142a32;--muted:#667980;--line:#dce6e8;--green:#087b5b;--green2:#0d5d49;--nav:#073c35;--red:#dc4337;--amber:#ef9d24;--blue:#397bb7;--shadow:0 5px 18px #153b4310}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}.sidebar{background:linear-gradient(165deg,#063b32,#062e31 72%,#082a2d);color:#edf9f4;padding:20px 13px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:10px;align-items:center;padding:5px 8px 18px;border-bottom:1px solid #ffffff20}.logo{font-size:31px;color:#8fddb5}.brand strong{display:block;font-size:17px;letter-spacing:.5px}.brand small{color:#b6d7cc;font-size:10px;letter-spacing:1.1px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#d3e6df;text-align:left;border-radius:9px;padding:11px 12px;display:flex;align-items:center;gap:11px}.nav button.active,.nav button:hover{background:#176b52;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}.side-foot{margin-top:auto;color:#c0d6cf;font-size:12px;padding:12px 8px;border-top:1px solid #ffffff20}.main{min-width:0}.topbar{background:#fff;border-bottom:1px solid var(--line);padding:17px 23px;display:flex;justify-content:space-between;align-items:center;gap:16px}.topbar h1{font-size:20px;margin:0 0 3px;letter-spacing:-.3px}.topbar p{margin:0;color:var(--muted);font-size:12px}.topmeta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.meta{font-size:11px;color:var(--muted)}.meta b{display:block;color:var(--ink);font-size:12px}.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:99px;background:#fff3d9;color:#875a00;font-size:11px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#e2a12e}.content{padding:18px 20px 26px;display:grid;gap:15px}.notice{background:#fff9e9;border:1px solid #f0d99b;color:#765414;padding:10px 13px;border-radius:10px;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);min-width:0}.kpi{padding:15px 16px;display:flex;gap:12px;align-items:center}.kico{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;font-size:21px;flex-shrink:0}.ki-red{background:#ffebea;color:#d84338}.ki-green{background:#e0f5e9;color:#087b5b}.ki-blue{background:#e6f1fa;color:#2b719e}.ki-gold{background:#fff1d8;color:#a66b00}.klabel{font-size:11px;color:var(--muted)}.kval{font-size:25px;line-height:1.3;font-weight:750;letter-spacing:-.6px}.ksub{font-size:10px;color:var(--muted)}.mainrow{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,.85fr);gap:13px}.mapcard{padding:12px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:1px 2px 10px}.cardhead h2,.chartcard h2{font-size:14px;margin:0;font-weight:750}.controls{display:flex;gap:7px;flex-wrap:wrap}.controls select,.controls button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:7px 9px;font-size:11px}.controls .primary,.btn.primary{background:var(--green);border-color:var(--green);color:white}.layers{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:9px}.layers button{border:1px solid #e1e8e9;background:#f5f8f8;color:#465e64;border-radius:7px;padding:7px 11px;font-size:11px}.layers button.active{background:#087b5b;color:white;border-color:#087b5b}#map{height:410px;border-radius:9px;z-index:1;background:#dbe6e1}.mapfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);padding:9px 3px 0}.rightcol{display:grid;gap:13px;align-content:start}.tablecard,.distcard{padding:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:10px}th,td{text-align:left;border-bottom:1px solid #e7edef;padding:9px 6px;white-space:nowrap}th{background:#f5f8f8;color:#53666b;font-weight:700}td.hot{color:#d43b31;font-weight:750}.linkbtn{border:0;background:transparent;color:#087baf;font-size:11px}.legendrow{display:flex;gap:12px;align-items:center;font-size:11px;margin:9px 0}.legendrow .swatch{width:10px;height:10px;border-radius:3px}.bar{height:6px;background:#e8eeee;border-radius:20px;overflow:hidden;flex:1}.bar span{display:block;height:100%;border-radius:20px}.charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.chartcard{padding:13px;min-height:245px}.chartbox{height:170px;margin-top:12px}.chartnote{font-size:10px;color:var(--muted);margin-top:5px}.priority{display:grid;grid-template-columns:115px minmax(0,1fr);gap:12px;align-items:center;margin-top:14px}.mini-map{height:120px;border-radius:8px;position:relative;overflow:hidden;background:#e2e8e5;border:1px solid var(--line)}.prirow{display:flex;gap:7px;align-items:center;font-size:10px;margin:7px 0}.prirow i{width:9px;height:9px;border-radius:2px}.section{display:none}.section.active{display:grid;gap:14px}.panel{padding:18px}.panel h2{margin:0 0 7px;font-size:17px}.panel p{color:var(--muted);font-size:12px}.uploadbox{border:1px dashed #a8c3bd;border-radius:10px;padding:20px;background:#f7fbf9}.uploadbox input{max-width:100%}.status{font-size:12px;margin-top:9px;color:var(--green)}.footnote{font-size:10px;color:var(--muted);text-align:right}.mobiletop{display:none}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.mainrow{grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr)}}@media(max-width:780px){.app{grid-template-columns:1fr}.sidebar{padding:10px;gap:8px}.brand{padding:4px 6px 10px}.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.nav button{justify-content:center;padding:9px 4px;font-size:10px;flex-direction:column;gap:3px}.nav .ico{font-size:16px}.side-foot{display:none}.topbar{padding:13px;align-items:flex-start;flex-direction:column}.topbar h1{font-size:17px}.topmeta{gap:10px}.content{padding:11px;gap:11px}.mainrow{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr}.kpis{gap:8px}.kpi{padding:11px;gap:8px}.kval{font-size:21px}.kico{width:35px;height:35px;font-size:17px}#map{height:340px}.charts{grid-template-columns:1fr 1fr}.chartcard{padding:10px;min-height:225px}.chartbox{height:155px}.priority{grid-template-columns:90px 1fr}}@media(max-width:430px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.chartcard{min-height:220px}.chartbox{height:160px}.layers button{padding:7px 8px}.topmeta .meta:nth-child(2){display:none}}
+
+/* Responsive repair for the Spatial Decision Support module */
+#section-decision{min-width:0;width:100%;}
+#section-decision>.card{min-width:0;width:100%;}
+#section-decision .cardhead>div{min-width:0;}
+#section-decision .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+#section-decision .mainrow{grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr);}
+#section-decision .rightcol{min-width:0;}
+#section-decision .tablecard{min-width:0;overflow-wrap:anywhere;}
+#section-decision input[type=file]{display:block;width:100%;max-width:100%;font-size:12px;margin:5px 0 10px;}
+#section-decision .controls button{white-space:normal;}
+#section-decision .tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:780px){
+ #section-decision .cardhead{align-items:flex-start;}
+ #section-decision .cardhead>.pill{max-width:100%;}
+ #section-decision .kpis{grid-template-columns:minmax(0,1fr)!important;}
+ #section-decision .kpi{width:100%;min-width:0;display:flex;align-items:center;}
+ #section-decision .kpi>div:last-child{min-width:0;overflow-wrap:anywhere;}
+ #section-decision .mainrow{grid-template-columns:minmax(0,1fr)!important;}
+ #section-decision .mainrow>.mapcard,
+ #section-decision .mainrow>.rightcol,
+ #section-decision .rightcol>.tablecard{width:100%;min-width:0;}
+ #section-decision .rightcol{display:grid;grid-template-columns:minmax(0,1fr);}
+ #decisionMap{height:320px!important;}
+ #section-decision .tablecard{padding:12px;}
+ #section-decision .controls{align-items:stretch;}
+ #section-decision .controls button{flex:1 1 130px;}
+ #section-decision label{display:block;margin-top:10px;}
+}
+@media(max-width:430px){
+ #section-decision .card.panel{padding:13px;}
+ #section-decision .cardhead h2{font-size:15px;}
+ #section-decision .kpi{padding:12px;}
+ #section-decision .kval{font-size:23px;}
+ #section-decision .layers button{flex:1 1 120px;}
+ #section-decision .legendrow{align-items:flex-start;gap:9px;}
+ #section-decision .notice{overflow-wrap:anywhere;}
+}
+
+.formula-box{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f3f7f6;border:1px solid #dce6e8;border-radius:8px;padding:10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">❧</div><div><strong>EAP–EDSS</strong><small>GREEN CITY ANALYTICS</small></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-section="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-section="mapview"><span class="ico">▧</span>Peta Spasial</button>
+  <button data-section="uhi"><span class="ico">♨</span>UHI Analytics</button>
+  <button data-section="green"><span class="ico">♣</span>Green Area</button>
+  <button data-section="stats"><span class="ico">▥</span>Statistik & Tren</button>
+   <button data-section="tutorial"><span class="ico">?</span>Tutorial USGS</button>
+  <button data-section="priority"><span class="ico">◎</span>Prioritas EDSS</button>
+  <button data-section="data"><span class="ico">▤</span>Data & Ekspor</button>
+  <button data-section="decision"><span class="ico">⌖</span>DEM & Tata Ruang</button>
+ </nav>
+ <div class="side-foot">Kota Pontianak<br>Kalimantan Barat<br><span style="opacity:.7">EAP–EDSS • V1 Prototype</span><br><span style="display:block;margin-top:8px;font-weight:700;letter-spacing:.4px;color:#d5f7e8">Designed by AHimawan Labs © 2026</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><h1>Environmental Analytics Protocol (EAP)</h1><p>Untuk Mendukung Penataan Kota Berkelanjutan di Kota Pontianak</p></div><div class="topmeta"><div class="meta">SUMBER DATA<b>USGS EarthExplorer</b><span>Landsat Collection 2 Level-2</span></div><div class="meta">DATA AKTIF<b id="dateLabel">Data contoh</b><span id="recordLabel">12 titik contoh</span></div><span class="pill"><span class="dot"></span><span id="dataMode">CONTOH DATA</span></span></div></header>
+<div class="content">
+<div class="notice" id="demoNotice"><b>Data contoh:</b> nilai awal digunakan untuk pratinjau antarmuka, bukan hasil ekstraksi USGS. Impor CSV/GeoJSON untuk menjalankan analisis pada data Anda.</div>
+<section class="section active" id="section-dashboard">
+ <div class="kpis">
+  <div class="card kpi"><div class="kico ki-red">♨</div><div><div class="klabel">Rata-rata LST</div><div class="kval" id="kpiLST">—</div><div class="ksub">Suhu permukaan • °C</div></div></div>
+  <div class="card kpi"><div class="kico ki-green">♣</div><div><div class="klabel">Rata-rata NDVI</div><div class="kval" id="kpiNDVI">—</div><div class="ksub">Indeks vegetasi</div></div></div>
+  <div class="card kpi"><div class="kico ki-blue">▦</div><div><div class="klabel">Rata-rata NDBI</div><div class="kval" id="kpiNDBI">—</div><div class="ksub">Indeks bangunan</div></div></div>
+  <div class="card kpi"><div class="kico ki-gold">◎</div><div><div class="klabel">Titik dalam analisis</div><div class="kval" id="kpiCount">—</div><div class="ksub">Jumlah record valid</div></div></div>
+ </div>
+ <div class="mainrow">
+  <div class="card mapcard"><div class="cardhead"><h2>Peta Analisis Kota Pontianak</h2><div class="controls"><select id="regionFilter" aria-label="Pilih wilayah"><option value="all">Semua wilayah</option><option>Pontianak Barat</option><option>Pontianak Kota</option><option>Pontianak Selatan</option><option>Pontianak Tenggara</option><option>Pontianak Timur</option><option>Pontianak Utara</option></select><button id="fitBtn">⌗ Fokus peta</button><button id="mainTopoBtn">Mode peta jalan</button></div></div>
+   <div class="layers" id="layers"><button class="active" data-layer="LST_C">Suhu Permukaan (LST)</button><button data-layer="NDVI">NDVI</button><button data-layer="NDBI">NDBI</button><button data-layer="green">Area Hijau</button><button data-layer="priority">Zona Prioritas</button></div>
+   <div id="map" style="position:relative"></div><div id="basemapStatus" class="chartnote" style="display:none;margin-top:6px;color:#a14b13"></div><div class="mapfoot"><span id="mapCaption">Warna titik mengikuti LST • pilih titik untuk melihat detail</span><span id="mainBasemapCaption">Citra satelit Esri World Imagery</span></div>
+  </div>
+  <div class="rightcol">
+   <div class="card tablecard"><div class="cardhead"><h2>Titik Suhu Tertinggi</h2><button class="linkbtn" id="exportTop">Ekspor CSV ↗</button></div><div class="chartnote">Wilayah otomatis diperkirakan dari koordinat bila CSV tidak memiliki kolom wilayah. Untuk kepastian administratif, impor batas kecamatan/kelurahan GeoJSON.</div><div class="tablewrap"><table><thead><tr><th>No</th><th>Koordinat</th><th>Wilayah</th><th>LST °C</th></tr></thead><tbody id="topTable"></tbody></table></div></div>
+   <div class="card distcard"><div class="cardhead"><h2>Distribusi Kelas Suhu</h2></div><div class="chartbox" style="height:175px"><canvas id="tempChart"></canvas></div><div id="tempLegend"></div></div>
+  </div>
+ </div>
+ <div class="charts">
+  <div class="card chartcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Grafik Live UHI / LST</h2><span id="liveClock" style="font-size:11px;color:#087b5b;font-weight:700">WIB --:--:--</span></div><div class="chartbox"><canvas id="trendChart"></canvas></div><div class="chartnote" id="temporalNote">Jam diperbarui setiap menit. Nilai suhu mengikuti observasi terakhir yang tersedia.</div></div>
+  <div class="card chartcard"><h2>Grafik Data Aplikasi Aktif</h2><div class="chartbox"><canvas id="activeDataChart"></canvas></div><div class="chartnote" id="activeDataNote">Grafik menampilkan nilai dari CSV/GeoJSON aktif, bukan regresi.</div></div>
+  <div class="card chartcard"><h2>Distribusi Kelas NDVI</h2><div class="chartbox"><canvas id="ndviChart"></canvas></div><div class="chartnote">Kelas indikator vegetasi, bukan luas hektare.</div></div>
+  <div class="card chartcard"><h2>Zona Prioritas EDSS</h2><div class="priority"><div class="mini-map" id="miniPriorityMap" aria-label="Peta mini zona prioritas"></div><div id="priorityLegend"></div></div><div class="chartnote">Skor prototipe menggabungkan LST tinggi dan NDVI rendah. Validasi bobot diperlukan sebelum penggunaan kebijakan.</div></div>
+ </div>
+ </section>
+ <section class="section" id="section-mapview"><div class="card panel"><h2>Peta Spasial</h2><p>Peta interaktif memakai Leaflet. Pilih layer atau wilayah dari Dashboard untuk mengubah tampilan. Klik titik untuk membaca koordinat dan atribut record.</p><button class="btn primary" data-goto="dashboard">Buka peta analisis</button></div></section>
+ <section class="section" id="section-uhi"><div class="card panel"><h2>UHI Analytics</h2><p>Modul ini menampilkan distribusi suhu permukaan (LST) dan lokasi bernilai tinggi. LST bukan otomatis intensitas UHI; penetapan UHI memerlukan metode pembanding yang didefinisikan, misalnya perbedaan suhu kawasan terbangun dan referensi yang relevan.</p><div id="indicatorGuide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0">
+      <article style="border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)">
+       <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--red)">LST</div>
+       <h3 style="margin:5px 0 8px;font-size:15px">Land Surface Temperature</h3>
+       <p style="margin:0 0 8px;color:var(--muted);font-size:12px">Suhu permukaan daratan yang diperkirakan dari data termal satelit. Pada aplikasi ini biasanya ditampilkan dalam °C.</p>
+       <p style="margin:0;font-size:12px"><b>Untuk apa?</b> Menemukan permukaan yang relatif panas atau dingin, lalu membandingkannya antarwilayah atau tanggal.</p>
+       <p style="margin:8px 0 0;font-size:11px;color:var(--muted)"><b>Catatan:</b> LST bukan suhu udara dan tidak otomatis sama dengan intensitas UHI.</p>
+      </article>
+      <article style="border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)">
+       <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--green)">NDVI</div>
+       <h3 style="margin:5px 0 8px;font-size:15px">Normalized Difference Vegetation Index</h3>
+       <p style="margin:0 0 8px;color:var(--muted);font-size:12px">Indeks yang dihitung dari pantulan merah dan inframerah-dekat untuk menggambarkan kehijauan vegetasi. Umumnya berkisar −1 hingga +1.</p>
+       <p style="margin:0;font-size:12px"><b>Untuk apa?</b> Membantu mengidentifikasi area bervegetasi. Nilai lebih tinggi sering menunjukkan vegetasi lebih rapat, bergantung kondisi dan jenis tutupan.</p>
+       <p style="margin:8px 0 0;font-size:11px;color:var(--muted)"><b>Catatan penting:</b> NDVI adalah indeks tanpa satuan, bukan persentase vegetasi. Contoh NDVI 0,369 tidak berarti tutupan vegetasi 36,9% dan bukan pengukuran langsung luas RTH. Persentase tutupan vegetasi perlu dihitung melalui klasifikasi tutupan lahan yang tervalidasi.</p>
+      </article>
+      <article style="border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)">
+       <div style="font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--blue)">NDBI</div>
+       <h3 style="margin:5px 0 8px;font-size:15px">Normalized Difference Built-up Index</h3>
+       <p style="margin:0 0 8px;color:var(--muted);font-size:12px">Indeks spektral yang membandingkan inframerah-gelombang pendek dengan inframerah-dekat untuk membantu menonjolkan area terbangun.</p>
+       <p style="margin:0;font-size:12px"><b>Untuk apa?</b> Membantu memetakan pola kawasan terbangun dan mengkaji hubungannya dengan suhu permukaan.</p>
+       <p style="margin:8px 0 0;font-size:11px;color:var(--muted)"><b>Catatan penting:</b> NDBI adalah indeks tanpa satuan, bukan persentase kawasan terbangun. Contoh NDBI 0,257 tidak berarti 25,7% wilayah berupa bangunan. Tanah terbuka dan jenis permukaan lain juga dapat memengaruhi nilai. Persentase kawasan terbangun perlu dihitung melalui klasifikasi tutupan lahan yang tervalidasi.</p>
+      </article>
+     </div><div id="uhiSummary"></div></div></section>
+ <section class="section" id="section-green"><div class="card panel"><h2>Green Area Analytics</h2><p>NDVI digunakan sebagai indikator kehijauan, bukan pengukuran langsung luas ruang terbuka hijau resmi. Luas hektare memerlukan raster tergeoreferensi, resolusi/pixel area yang benar, batas wilayah, dan klasifikasi yang tervalidasi.</p><div id="greenSummary"></div></div></section>
+   <section class="section" id="section-stats">
+   <div class="card panel"><h2>Statistik & Tren</h2><p>Semua hasil dihitung dari dataset aktif. Rumus dan contoh substitusi mengikuti data yang sedang dipilih.</p><div id="statsSummary"></div></div>
+   <div class="card panel"><h2>Rumus Statistik & Cara Perhitungan</h2>
+    <p>Rumus inti yang digunakan aplikasi. Nilai contoh di bawah berubah mengikuti dataset aktif.</p>
+    <div class="tablewrap"><table><thead><tr><th>Metode</th><th>Rumus</th><th>Keterangan</th></tr></thead><tbody>
+    <tr><td>Rata-rata</td><td><b>x̄ = Σxᵢ / n</b></td><td>Jumlah nilai valid dibagi jumlah pengamatan valid.</td></tr>
+    <tr><td>Median</td><td><b>Me = nilai tengah data terurut</b></td><td>Jika n genap, rata-rata dua nilai tengah.</td></tr>
+    <tr><td>Standar deviasi sampel</td><td><b>s = √[Σ(xᵢ − x̄)² / (n − 1)]</b></td><td>Mengukur sebaran nilai terhadap rata-rata.</td></tr>
+    <tr><td>Korelasi Pearson</td><td><b>r = Σ[(xᵢ−x̄)(yᵢ−ȳ)] / √{Σ(xᵢ−x̄)² Σ(yᵢ−ȳ)²}</b></td><td>Rentang −1 sampai +1; bukan bukti sebab-akibat.</td></tr>
+    <tr><td>Regresi linear berganda</td><td><b>LSTᵢ = β₀ + β₁NDVIᵢ + β₂NDBIᵢ + εᵢ</b></td><td>Koefisien diestimasi dengan kuadrat terkecil (OLS).</td></tr>
+    <tr><td>Koefisien determinasi</td><td><b>R² = 1 − SSE/SST</b></td><td>Proporsi variasi LST yang dijelaskan model.</td></tr>
+    </tbody></table></div>
+    <h3 style="font-size:14px;margin:18px 0 8px">Contoh substitusi otomatis dari dataset aktif</h3><div id="formulaExamples" class="notice">Memuat contoh perhitungan…</div>
+   </div>
+   <div class="card panel"><h2>Statistik Deskriptif</h2><div class="tablewrap"><table><thead><tr><th>Variabel</th><th>N valid</th><th>Rata-rata</th><th>Median</th><th>SD sampel</th><th>Minimum</th><th>Maksimum</th></tr></thead><tbody id="descStatsTable"></tbody></table></div></div>
+   <div class="card panel"><h2>Korelasi Pearson</h2><p>Pearson mengukur hubungan linear antara dua variabel (−1 sampai +1); korelasi tidak membuktikan sebab-akibat.</p><div class="tablewrap"><table><thead><tr><th>Pasangan</th><th>N berpasangan</th><th>r Pearson</th><th>Interpretasi awal</th></tr></thead><tbody id="corrStatsTable"></tbody></table></div></div>
+   <div class="card panel"><h2>Regresi Linear Berganda</h2><p>Model eksploratif: LST_C = β₀ + β₁(NDVI) + β₂(NDBI). Koefisien dihitung dari baris yang memiliki ketiga variabel. Modul ini belum menghitung p-value, interval kepercayaan, atau diagnostik residual.</p><div id="regStatsSummary"></div></div>
+  </section>
+  <section class="section" id="section-tutorial">
+   <div class="card panel"><h2>Tutorial memasukkan data Landsat dari USGS</h2><p>Alur ini untuk memperoleh citra Landsat lalu mengolahnya menjadi CSV yang bisa dibaca EAP–EDSS. Aplikasi ini tidak mengunduh data USGS secara otomatis.</p>
+    <ol>
+     <li><b>Buka USGS EarthExplorer:</b> <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">earthexplorer.usgs.gov</a>. Buat akun atau masuk.</li>
+     <li><b>Tentukan area kajian:</b> pada Search Criteria, cari Pontianak atau gambar/unggah area of interest (AOI). Tentukan rentang tanggal, misalnya satu musim/tahun yang ingin dibandingkan.</li>
+     <li><b>Pilih dataset:</b> buka Data Sets → Landsat → Landsat Collection 2 Level-2 → Landsat 8–9 OLI/TIRS C2 L2. Gunakan Cloud Cover sebagai penyaring awal, misalnya di bawah 20–30%, lalu periksa awan pada citra.</li>
+     <li><b>Hasil pencarian:</b> pilih scene yang menutupi AOI. Catat tanggal akuisisi, Product ID, path/row, dan cloud cover. Unduh produk Level-2 (sering berupa paket ZIP).</li>
+     <li><b>Ekstrak dan olah band:</b> gunakan QGIS, ArcGIS, atau Google Earth Engine. Pastikan raster berada pada proyeksi/resolusi yang sesuai dan clip ke AOI Pontianak.</li>
+     <li><b>Hitung LST (Landsat 8/9 Collection 2 Level-2):</b> dari band ST_B10 gunakan Kelvin = DN × 0,00341802 + 149,0; lalu °C = Kelvin − 273,15. Periksa metadata produk dan ketersediaan band ST sebelum digunakan.</li>
+     <li><b>Hitung NDVI:</b> NDVI = (NIR − Red)/(NIR + Red). Untuk Landsat 8/9, NIR = SR_B5 dan Red = SR_B4. Terapkan scale factor reflectance sesuai metadata produk sebelum menghitung indeks.</li>
+     <li><b>Hitung NDBI:</b> NDBI = (SWIR1 − NIR)/(SWIR1 + NIR). Untuk Landsat 8/9, SWIR1 = SR_B6 dan NIR = SR_B5. Samakan masking awan dan tanggal dengan layer lain.</li>
+     <li><b>Ekspor raster menjadi tabel titik/grid:</b> di QGIS gunakan sampling raster ke titik atau buat grid, lalu ekspor CSV dengan kolom minimum <code>latitude,longitude,LST_C,NDVI,NDBI</code>. Kolom opsional: <code>id,date,wilayah</code>. Satu baris harus mewakili satu titik/piksel/grid.</li>
+     <li><b>Impor ke aplikasi:</b> buka Data & Ekspor → Impor CSV atau GeoJSON → pilih file → cek jumlah record terbaca, koordinat, nilai kosong, dan satuan. Setelah itu buka Statistik & Tren serta Peta Spasial.</li>
+    </ol>
+    <div class="notice"><b>Penting:</b> CSV katalog scene USGS berisi metadata pencarian, bukan nilai piksel LST/NDVI/NDBI. Mengimpor katalog hanya menampilkan daftar scene. Untuk statistik lingkungan, olah band/raster terlebih dahulu menjadi titik/grid. LST juga bukan otomatis intensitas UHI; tentukan area referensi yang sahih dan bandingkan data yang sepadan.</div>
+   </div>
+   <div class="card panel"><h2>Format CSV siap impor</h2><p>Contoh struktur file yang diharapkan:</p><pre style="overflow:auto;background:#f4f8f7;padding:12px;border-radius:8px">id,date,latitude,longitude,LST_C,NDVI,NDBI,wilayah
+PNT-001,2025-07-15,-0.0263,109.3425,34.2,0.31,0.22,Pontianak Kota
+PNT-002,2025-07-15,-0.0180,109.3330,35.1,0.24,0.35,Pontianak Barat</pre><p>Baris di atas hanya contoh format, bukan hasil pengukuran USGS.</p><button class="btn primary" id="downloadLandsatTemplate">Unduh template CSV Landsat</button></div>
+  </section>
+ <section class="section" id="section-priority"><div class="card panel"><div class="cardhead"><h2>Prioritas EDSS</h2><div class="controls"><button class="btn" id="exportPriorityCSV">Ekspor tabel CSV</button><button class="btn" id="exportPriorityExcel">Ekspor tabel Excel</button><button class="btn" id="exportPriorityPDF">Ekspor tabel PDF</button></div></div><p>Skor demo adalah alat bantu eksplorasi, bukan rekomendasi tata ruang final. Skor akan dihitung dari LST tinggi dan NDVI rendah, dinormalisasi berdasarkan record aktif. Untuk pemakaian nyata, bobot dan ambang harus divalidasi.</p><div class="tablewrap"><table><thead><tr><th>Peringkat</th><th>Wilayah</th><th>Koordinat</th><th>LST °C</th><th>NDVI</th><th>Skor demo</th><th>Interpretasi</th></tr></thead><tbody id="priorityTable"></tbody></table></div></div></section>
+ <section class="section" id="section-data"><div class="card panel"><h2>Data & Ekspor</h2><p>Format CSV/Excel minimum: <b>latitude, longitude, LST_C, NDVI, NDBI</b>. Kolom opsional: <b>wilayah, date, id</b>. GeoJSON Point juga didukung; atribut indikator diletakkan di properties. Data raster USGS umumnya perlu diproses terlebih dahulu menjadi tabel titik atau grid.</p><div id="indicatorImportHelp" class="notice"><b>Kenali kolom indikator:</b> <b>LST_C</b> = suhu permukaan daratan (°C); <b>NDVI</b> = indeks kehijauan vegetasi (umumnya −1 hingga +1), bukan persentase tutupan vegetasi; <b>NDBI</b> = indeks yang membantu menonjolkan area terbangun, bukan persentase bangunan. Persentase tutupan perlu dihitung melalui klasifikasi tutupan lahan yang tervalidasi. Ketiganya harus berasal dari citra dan tanggal yang sesuai; LST tidak otomatis merupakan intensitas UHI.</div><div class="uploadbox"><label for="fileInput"><b>Impor CSV, Excel (.xlsx/.xls), atau GeoJSON</b></label><p>Pilih CSV atau Excel (.xlsx/.xls) hasil olahan titik/grid untuk analisis spasial, GeoJSON Point, atau CSV katalog scene USGS. CSV katalog scene akan ditampilkan sebagai metadata dan tidak dianggap sebagai data piksel LST/NDVI/NDBI.</p><input type="file" id="fileInput" accept=".csv,.xlsx,.xls,.json,.geojson,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple><p style="margin-top:8px"><b>Mode multi-impor:</b> setiap file analisis menjadi Dataset 1, Dataset 2, dan seterusnya. Pilih dataset aktif di bawah; data tidak digabung otomatis agar scene/tanggal tetap dapat dibandingkan.</p><div class="controls" style="margin-top:12px"><label for="datasetSelect" style="font-size:11px;align-self:center">Dataset aktif</label><select id="datasetSelect" aria-label="Pilih dataset"><option value="demo">Dataset demo</option></select><button class="btn" id="removeDataset">Hapus dataset aktif</button></div><div class="controls" style="margin-top:12px"><button class="btn primary" id="sampleBtn">Muat ulang data demo</button><button class="btn" id="exportAll">Ekspor CSV</button><button class="btn" id="exportExcel">Ekspor Excel (.xlsx)</button><button class="btn" id="exportPDF">Ekspor PDF</button></div><div id="importStatus" class="status">Menunggu file. Bisa pilih beberapa CSV/Excel/GeoJSON sekaligus.</div></div><div style="margin-top:15px"><h2 style="font-size:14px">Validasi data</h2><div id="validationSummary"></div><div style="margin-top:12px"><h2 style="font-size:14px">Katalog scene USGS</h2><div id="usgsSceneSummary" class="chartnote">Belum ada CSV katalog USGS yang diimpor.</div><div class="tablewrap"><table><thead><tr><th>Produk / Scene ID</th><th>Tanggal</th><th>Path/Row</th><th>Cloud cover</th></tr></thead><tbody id="usgsSceneTable"><tr><td colspan="4">Belum ada data katalog.</td></tr></tbody></table></div></div></div></section>
+
+  <section class="section" id="section-decision">
+   <div class="card panel">
+    <div class="cardhead"><div><h2>Spatial Decision Support</h2><p style="margin:5px 0 0">Modul terpisah untuk kandidat DEM–rewetting dan rekomendasi tata ruang berbasis indikator lingkungan.</p></div><span class="pill" style="background:#e0f5e9;color:#087b5b">EAP–EDSS Decision Module</span></div>
+    <div class="layers" id="decisionTabs"><button class="active" data-decision="dem">DEM–Rewetting</button><button data-decision="urban">Urban Planning</button></div>
+    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:13px">
+     <div class="card kpi"><div class="kico ki-red">◎</div><div><div class="klabel">Titik kandidat DEM</div><div class="kval" id="demCount">10</div><div class="ksub">Berasal dari KML pengguna</div></div></div>
+     <div class="card kpi"><div class="kico ki-green">⌖</div><div><div class="klabel">Rekaman urban</div><div class="kval" id="decisionUrbanCount">0</div><div class="ksub">CSV lingkungan yang diimpor</div></div></div>
+     <div class="card kpi"><div class="kico ki-gold">△</div><div><div class="klabel">Prioritas tinggi urban</div><div class="kval" id="decisionUrbanHigh">0</div><div class="ksub">Merah + oranye</div></div></div>
+    </div>
+    <div class="mainrow" style="grid-template-columns:minmax(0,1.6fr) minmax(270px,.9fr)">
+     <div class="card mapcard">
+      <div class="cardhead"><h2 id="decisionMapTitle">Kandidat DEM–Rewetting dan buffer</h2><div class="controls"><button id="decisionFit">⌗ Fokus peta</button><button id="decisionSatellite">Citra satelit</button></div></div>
+      <div id="decisionMap" style="height:430px;border-radius:9px;background:#dbe6e1;z-index:1"></div>
+      <div class="mapfoot"><span id="decisionMapCaption">Lingkaran adalah buffer jarak, bukan batas catchment hidrologis.</span><span>Leaflet • Esri World Street Map</span></div>
+     </div>
+     <div class="rightcol">
+      <div class="card tablecard" id="demPanel">
+       <div class="cardhead"><h2>Zona skor kandidat</h2></div>
+       <div class="legendrow"><span class="swatch" style="background:#e53935"></span><span>Merah — Sangat tinggi (≥0,80)</span></div>
+       <div class="legendrow"><span class="swatch" style="background:#fb8c00"></span><span>Oranye — Tinggi (0,60–0,79)</span></div>
+       <div class="legendrow"><span class="swatch" style="background:#fdd835"></span><span>Kuning — Sedang (0,40–0,59)</span></div>
+       <div class="legendrow"><span class="swatch" style="background:#43a047"></span><span>Hijau — Rendah (&lt;0,40)</span></div>
+       <label for="decisionDemRadius">Radius buffer kandidat (km)</label><input id="decisionDemRadius" type="range" min="1" max="25" value="5" style="width:100%">
+       <div class="chartnote" id="decisionDemRadiusLabel">Radius 5 km; lingkaran dapat beririsan.</div>
+       <div id="demCandidateList" class="tablewrap" style="max-height:300px;margin-top:10px"></div>
+      </div>
+      <div class="card tablecard" id="urbanPanel" style="display:none">
+       <div class="cardhead"><h2>Urban Planning Analytics</h2></div>
+       <p class="chartnote">Impor CSV/Excel berisi latitude, longitude dan sekurangnya satu indikator LST_C, NDVI atau NDBI. Sistem menghitung skor relatif dari indikator yang tersedia.</p>
+       <label for="decisionUrbanFile">Impor CSV lingkungan</label><input id="decisionUrbanFile" type="file" accept=".csv,text/csv">
+       <div class="controls" style="margin-top:9px"><button id="decisionTemplate">Unduh template CSV</button><button id="decisionClear">Hapus data urban</button></div>
+       <label for="decisionUrbanRadius">Radius buffer rekomendasi (meter)</label><input id="decisionUrbanRadius" type="range" min="100" max="3000" step="100" value="500" style="width:100%">
+       <div class="chartnote" id="decisionUrbanRadiusLabel">Radius 500 m.</div>
+       <div class="notice" style="margin-top:10px" id="decisionUrbanSummary">Belum ada data urban. Impor CSV untuk membuat rekomendasi awal.</div>
+       <div id="decisionUrbanList" class="tablewrap" style="max-height:300px;margin-top:10px"></div>
+      </div>
+     </div>
+    </div>
+    <div class="notice" style="margin-top:13px"><b>Batas interpretasi:</b> rekomendasi tata ruang bersifat analitis awal, bukan zonasi resmi. Verifikasi dengan LST/NDVI/NDBI aktual, batas administrasi, kondisi lapangan, dan RTRW/RDTR. Buffer lingkaran bukan catchment hidrologis; delineasi DAS memerlukan DEM elevasi dan analisis aliran.</div>
+   </div>
+  </section>
+
+ <div class="footnote">EAP–EDSS Green City Analytics V3 • Rumus Statistik • Designed by AHimawan Labs © 2026 • Grafik mengikuti dataset aktif • USGS tidak terhubung otomatis</div>
+</div>
+</main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let currentLayer='LST_C',records=[],charts={},map,markersLayer,clusterAreaLayer,miniPriorityMap,miniPriorityLayer,mainStreetLayer,mainTopoLayer,mainImageryLayer;let datasets=[{id:'demo',name:'Dataset demo',records:[]}],datasetCounter=0;
+const center=[-0.0263,109.3425];
+const demo=[
+ {id:'D01',latitude:-0.018,longitude:109.333,LST_C:35.8,NDVI:.28,NDBI:.31,wilayah:'Pontianak Kota',date:'SIMULASI'},
+ {id:'D02',latitude:-0.031,longitude:109.351,LST_C:38.6,NDVI:.19,NDBI:.42,wilayah:'Pontianak Timur',date:'SIMULASI'},
+ {id:'D03',latitude:-0.045,longitude:109.327,LST_C:37.9,NDVI:.22,NDBI:.38,wilayah:'Pontianak Selatan',date:'SIMULASI'},
+ {id:'D04',latitude:0.004,longitude:109.316,LST_C:34.1,NDVI:.44,NDBI:.19,wilayah:'Pontianak Barat',date:'SIMULASI'},
+ {id:'D05',latitude:0.012,longitude:109.356,LST_C:33.4,NDVI:.51,NDBI:.14,wilayah:'Pontianak Utara',date:'SIMULASI'},
+ {id:'D06',latitude:-0.009,longitude:109.372,LST_C:36.7,NDVI:.25,NDBI:.35,wilayah:'Pontianak Timur',date:'SIMULASI'},
+ {id:'D07',latitude:-0.058,longitude:109.354,LST_C:32.8,NDVI:.62,NDBI:.09,wilayah:'Pontianak Tenggara',date:'SIMULASI'},
+ {id:'D08',latitude:-0.038,longitude:109.365,LST_C:35.2,NDVI:.36,NDBI:.24,wilayah:'Pontianak Tenggara',date:'SIMULASI'},
+ {id:'D09',latitude:0.027,longitude:109.338,LST_C:36.1,NDVI:.32,NDBI:.28,wilayah:'Pontianak Utara',date:'SIMULASI'},
+ {id:'D10',latitude:-0.021,longitude:109.307,LST_C:37.2,NDVI:.21,NDBI:.39,wilayah:'Pontianak Barat',date:'SIMULASI'},
+ {id:'D11',latitude:-0.051,longitude:109.313,LST_C:34.7,NDVI:.47,NDBI:.17,wilayah:'Pontianak Selatan',date:'SIMULASI'},
+ {id:'D12',latitude:0.019,longitude:109.369,LST_C:33.9,NDVI:.56,NDBI:.12,wilayah:'Pontianak Utara',date:'SIMULASI'}
+];
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function num(v){if(v===null||v===undefined||String(v).trim()==='')return NaN;return Number(String(v).trim().replace(',','.'));}
+function normalizeKey(k){return String(k??'').trim().toLowerCase().replace(/[\s()°%-]+/g,'_').replace(/[^a-z0-9_]/g,'').replace(/_+/g,'_').replace(/^_|_$/g,'');}
+function pick(o,names){const keys=Object.keys(o);for(const name of names){const key=keys.find(k=>normalizeKey(k)===normalizeKey(name));if(key!==undefined)return o[key];}return undefined;}
+function inferPontianakArea(lat,lon){if(!Number.isFinite(lat)||!Number.isFinite(lon))return 'Wilayah perlu diverifikasi';if(lat>0.005)return 'Di luar batas kajian (cek lokasi)';if(lat>-0.008)return 'Pontianak Utara (estimasi koordinat)';if(lon<109.325)return 'Pontianak Barat (estimasi koordinat)';if(lon>109.365)return 'Pontianak Timur (estimasi koordinat)';if(lat<-0.045)return 'Pontianak Selatan (estimasi koordinat)';return 'Pontianak Kota (estimasi koordinat)';}
+function normalizeRecord(r,i){let lat=num(pick(r,['latitude','lat','y'])),lon=num(pick(r,['longitude','lon','long','lng','x']));let lst=num(pick(r,['LST_C','lst_c','lst','temperature_c','suhu_permukaan','lst_deg_c']));const kel=num(pick(r,['LST_K','lst_k']));if(!Number.isFinite(lst)&&Number.isFinite(kel))lst=kel-273.15;let ndvi=num(pick(r,['NDVI','ndvi'])),ndbi=num(pick(r,['NDBI','ndbi'])),uhi=num(pick(r,['UHI_C','uhi_c','uhi','uhi_intensity_c']));if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -90||lat>90||lon < -180||lon>180)return null;const suppliedRegion=pick(r,['wilayah','kecamatan','kelurahan','region']);const region=String(suppliedRegion??'').trim();return {id:String(pick(r,['id','scene_id','pixel_id'])??`R${i+1}`),latitude:lat,longitude:lon,LST_C:lst,UHI_C:uhi,NDVI:ndvi,NDBI:ndbi,wilayah:region||inferPontianakArea(lat,lon),wilayahEstimasi:!region,date:String(pick(r,['date','tanggal','acquisition_date','date_acquired','DATE_ACQUIRED'])??'Tidak tersedia')};}
+function filtered(){const r=$('regionFilter').value;return records.filter(x=>r==='all'||x.wilayah.toLowerCase()===r.toLowerCase());}
+function avg(a,k){const v=a.map(x=>x[k]).filter(Number.isFinite);return v.length?v.reduce((s,x)=>s+x,0)/v.length:NaN;}
+function fmt(v,d=1){return Number.isFinite(v)?v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';}
+function tempColor(v){if(!Number.isFinite(v))return '#87969b';return v>=40?'#c9251b':v>=36?'#f0442d':v>=32?'#f7b928':v>=28?'#79c85b':'#1784bf';}
+function score(x,a){const vals=a.map(y=>y.LST_C).filter(Number.isFinite),lo=vals.length?Math.min(...vals):0,hi=vals.length?Math.max(...vals):1;const heat=Number.isFinite(x.LST_C)&&hi>lo?(x.LST_C-lo)/(hi-lo):0;const veg=Number.isFinite(x.NDVI)?Math.max(0,Math.min(1,(0.8-x.NDVI)/1.2)):0;return 100*(.6*heat+.4*veg);}
+function activeValue(x){if(currentLayer==='green')return x.NDVI; if(currentLayer==='priority')return score(x,filtered());return x[currentLayer];}
+function valueColor(x){if(currentLayer==='LST_C')return tempColor(x.LST_C);if(currentLayer==='NDVI'){let v=x.NDVI;return !Number.isFinite(v)?'#9aa':v<.2?'#b63a32':v<.4?'#e7b83e':v<.6?'#83c65a':'#16844f';}if(currentLayer==='NDBI'){let v=x.NDBI;return !Number.isFinite(v)?'#9aa':v>.3?'#c83c32':v>.1?'#ed9b36':'#59ad73';}if(currentLayer==='green'){let v=x.NDVI;return !Number.isFinite(v)?'#9aa':v<.2?'#e2a12a':v<.4?'#b3d96b':'#13804d';}let s=score(x,filtered());return s>=75?'#c51f2b':s>=50?'#ef7d22':s>=25?'#f3cf39':'#54ad67';}
+function watchTileLayer(layer,label){let failed=0;layer.on('tileerror',()=>{failed++;if(failed>=3){const st=$('basemapStatus');if(st){st.style.display='block';st.textContent='Basemap '+label+' tidak berhasil dimuat. Periksa koneksi internet atau blokir layanan peta. Titik dan cluster analisis tetap seharusnya terlihat di atas latar peta.';}}});layer.on('tileload',()=>{const st=$('basemapStatus');if(st){st.style.display='none';st.textContent='';}failed=0;});return layer;}
+function initMap(){if(!window.L){$('map').innerHTML='<div style="padding:20px">Leaflet gagal dimuat. Periksa koneksi internet.</div>';return;}map=L.map('map',{zoomControl:true}).setView(center,12);map.createPane('analysisPane');map.getPane('markerPane').style.zIndex=750;map.getPane('analysisPane').style.zIndex=650;
+mainStreetLayer=watchTileLayer(L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — World Street Map',maxZoom:19}),'peta jalan');
+mainTopoLayer=watchTileLayer(L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — World Topographic Map',maxZoom:19}),'topografi');
+mainImageryLayer=watchTileLayer(L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Imagery © Esri',maxZoom:18}),'citra satelit');
+mainImageryLayer.addTo(map);markersLayer=L.layerGroup().addTo(map);clusterAreaLayer=L.layerGroup().addTo(map);miniPriorityMap=L.map('miniPriorityMap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).setView(center,11);L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Imagery © Esri'}).addTo(miniPriorityMap);miniPriorityLayer=L.layerGroup().addTo(miniPriorityMap);renderMap();setTimeout(()=>{map.invalidateSize();miniPriorityMap.invalidateSize();renderMap();if(markersLayer&&markersLayer.bringToFront)markersLayer.bringToFront();},350);}
+function haversineKm(a,b){const R=6371,rad=v=>v*Math.PI/180,dLat=rad(b.latitude-a.latitude),dLon=rad(b.longitude-a.longitude),q=Math.sin(dLat/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(q));}
+function renderClusterAreas(a){if(!clusterAreaLayer)return;clusterAreaLayer.clearLayers();if(a.length<2)return;const maxKm=2.5,seen=new Set(),groups=[];for(let i=0;i<a.length;i++){if(seen.has(i))continue;const stack=[i],idx=[];seen.add(i);while(stack.length){const j=stack.pop();idx.push(j);for(let k=0;k<a.length;k++){if(!seen.has(k)&&haversineKm(a[j],a[k])<=maxKm){seen.add(k);stack.push(k);}}}if(idx.length>=2)groups.push(idx.map(j=>a[j]));}
+ groups.forEach((g,gi)=>{const lat=g.reduce((s,r)=>s+r.latitude,0)/g.length,lon=g.reduce((s,r)=>s+r.longitude,0)/g.length;let radius=250;g.forEach(r=>{radius=Math.max(radius,L.latLng(lat,lon).distanceTo([r.latitude,r.longitude])+250);});radius=Math.min(radius,2200);const priority=g.reduce((s,r)=>s+score(r,a),0)/g.length;let color=currentLayer==='LST_C'?tempColor(avg(g,'LST_C')):currentLayer==='NDVI'?valueColor(g[0]):currentLayer==='NDBI'?valueColor(g[0]):priority>=75?'#c9251b':priority>=50?'#ef7d22':priority>=25?'#f3cf39':'#54ad67';L.circle([lat,lon],{pane:'analysisPane',radius,color,weight:2,fillColor:color,fillOpacity:.16,opacity:.85,dashArray:'5 5'}).bindPopup(`<b>Cluster area ${gi+1}</b><br>Jumlah titik: ${g.length}<br>Radius visual: ${Math.round(radius)} m<br>Rata-rata LST: ${fmt(avg(g,'LST_C'),2)} °C<br>Rata-rata NDVI: ${fmt(avg(g,'NDVI'),3)}<br>Rata-rata NDBI: ${fmt(avg(g,'NDBI'),3)}<br><small>Cluster kedekatan titik, bukan batas administratif atau hotspot statistik.</small>`).addTo(clusterAreaLayer);});}
+function renderMap(){if(!map||!markersLayer)return;markersLayer.clearLayers();const a=filtered();renderClusterAreas(a);a.forEach(x=>{const val=activeValue(x),c=valueColor(x);const marker=L.marker([x.latitude,x.longitude],{pane:'markerPane',icon:L.divIcon({className:'eap-hotspot-marker',html:'<span style="display:block;width:22px;height:22px;border:3px solid white;border-radius:50%;background:'+c+';box-shadow:0 1px 7px #0009"></span>',iconSize:[22,22],iconAnchor:[11,11]})});marker.bindPopup(`<b>${escapeHTML(x.wilayah)}</b>${x.wilayahEstimasi?' <small>(estimasi)</small>':''}<br>Koordinat: ${x.latitude.toFixed(5)}, ${x.longitude.toFixed(5)}<br>LST: ${fmt(x.LST_C,2)} °C<br>NDVI: ${fmt(x.NDVI,3)}<br>NDBI: ${fmt(x.NDBI,3)}<br>Skor prioritas demo: ${fmt(score(x,a),1)}<br>ID: ${escapeHTML(x.id)}<br>Tanggal: ${escapeHTML(x.date)}`);marker.addTo(markersLayer);});$('mapCaption').textContent=({LST_C:'Warna titik mengikuti LST (°C).',NDVI:'Warna titik mengikuti nilai NDVI.',NDBI:'Warna titik mengikuti nilai NDBI.',green:'Warna titik menunjukkan indikator area hijau berbasis NDVI.',priority:'Warna titik menunjukkan skor prioritas demo EDSS.'})[currentLayer]+' Klik titik untuk detail.';}
+function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+function chartBase(){return {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{grid:{color:'#edf1f2'},ticks:{font:{size:9},color:'#667980'}},y:{grid:{color:'#edf1f2'},ticks:{font:{size:9},color:'#667980'}}}};}
+function makeCharts(a){if(!window.Chart){['tempChart','trendChart','activeDataChart','ndviChart'].forEach(id=>{const c=$(id);if(c&&c.parentElement)c.parentElement.insertAdjacentHTML('beforeend','<div class="chartnote">Grafik tidak tersedia karena pustaka Chart.js gagal dimuat. Periksa koneksi internet.</div>');});return;}let bins=[0,0,0,0,0];a.forEach(x=>{if(!Number.isFinite(x.LST_C))return;let t=x.LST_C;bins[t<24?0:t<28?1:t<32?2:t<36?3:4]++;});const tempLabels=['<24°','24–28°','28–32°','32–36°','≥36°'];destroyChart('temp');charts.temp=new Chart($('tempChart'),{type:'doughnut',data:{labels:tempLabels,datasets:[{data:bins,backgroundColor:['#1784bf','#1ba765','#80c95d','#f5cb28','#ef442d'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:9,font:{size:9},padding:9}},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} titik`}}},cutout:'63%'}});
+const hasUHI=a.some(x=>Number.isFinite(x.UHI_C));const valueKey=hasUHI?'UHI_C':'LST_C';const valueLabel=hasUHI?'UHI (°C)':'LST (°C)';const timeMap=new Map();a.forEach(x=>{const d=String(x.date||'').trim();const value=Number.isFinite(x[valueKey])?x[valueKey]:NaN;if(!d||d==='Tidak tersedia'||d==='SIMULASI'||!Number.isFinite(value))return;const key=d.slice(0,10);if(!timeMap.has(key))timeMap.set(key,[]);timeMap.get(key).push(value);});const temporal=[...timeMap.entries()].sort((x,y)=>new Date(x[0])-new Date(y[0]));const dated=temporal.length>=2;const liveRows=a.filter(x=>Number.isFinite(x[valueKey]));const liveLabels=dated?temporal.map(x=>x[0]):liveRows.map((x,i)=>x.id||`Record ${i+1}`);const liveValues=dated?temporal.map(x=>x[1].reduce((sum,v)=>sum+v,0)/x[1].length):liveRows.map(x=>x[valueKey]);destroyChart('trend');charts.trend=new Chart($('trendChart'),{type:'line',data:{labels:liveLabels,datasets:[{label:valueLabel,data:liveValues,borderColor:hasUHI?'#8b5cf6':'#df493d',backgroundColor:hasUHI?'#8b5cf620':'#df493d20',fill:true,tension:.22,pointRadius:3,pointHoverRadius:5}]},options:{...chartBase(),scales:{...chartBase().scales,x:{...chartBase().scales.x,title:{display:true,text:dated?'Tanggal akuisisi':'Record data aktif',font:{size:9}},ticks:{...chartBase().scales.x.ticks,maxTicksLimit:6,maxRotation:35,minRotation:0}},y:{...chartBase().scales.y,title:{display:true,text:valueLabel,font:{size:9}}}}}});$('temporalNote').textContent='Grafik mengikuti jam WIB dan bergerak setiap menit. Nilai yang dipertahankan adalah observasi terakhir dari dataset aktif; ini bukan pengukuran satelit baru atau streaming real-time.';
+const chartRows=a.filter(x=>Number.isFinite(x.LST_C)||Number.isFinite(x.UHI_C));const csvLabels=chartRows.map((x,i)=>x.date&&x.date!=='SIMULASI'?String(x.date).slice(0,10):(x.id||`Record ${i+1}`));const csvValues=chartRows.map(x=>Number.isFinite(x.UHI_C)?x.UHI_C:x.LST_C);const csvLabel=chartRows.some(x=>Number.isFinite(x.UHI_C))?'UHI / LST (°C)':'LST CSV (°C)';destroyChart('activeData');charts.activeData=new Chart($('activeDataChart'),{type:'line',data:{labels:csvLabels,datasets:[{label:csvLabel,data:csvValues,borderColor:'#1599bd',backgroundColor:'#1599bd20',fill:true,tension:.18,pointRadius:3,spanGaps:true}]},options:{...chartBase(),scales:{...chartBase().scales,x:{...chartBase().scales.x,title:{display:true,text:'Tanggal / ID record',font:{size:9}},ticks:{...chartBase().scales.x.ticks,maxTicksLimit:6,maxRotation:35,minRotation:0}},y:{...chartBase().scales.y,title:{display:true,text:csvLabel,font:{size:9}}}}}});$('activeDataNote').textContent=`Menampilkan ${chartRows.length} record suhu dari dataset aktif. Grafik diperbarui saat data/filter berubah; bukan grafik regresi.`;
+let nb=[0,0,0,0,0];a.forEach(x=>{if(!Number.isFinite(x.NDVI))return;nb[x.NDVI<0?0:x.NDVI<.2?1:x.NDVI<.4?2:x.NDVI<.6?3:4]++;});destroyChart('ndvi');charts.ndvi=new Chart($('ndviChart'),{type:'doughnut',data:{labels:['<0','0–0,19','0,20–0,39','0,40–0,59','≥0,60'],datasets:[{data:nb,backgroundColor:['#c83c32','#ed9b36','#f3cf39','#83c65a','#16844f'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:9,font:{size:8},padding:7}}},cutout:'60%'}});
+$('tempLegend').innerHTML='';tempLabels.forEach((l,i)=>{$('tempLegend').insertAdjacentHTML('beforeend',`<div class="legendrow"><span class="swatch" style="background:${['#1784bf','#1ba765','#80c95d','#f5cb28','#ef442d'][i]}"></span><span>${l}</span><div class="bar"><span style="width:${a.length?bins[i]/a.length*100:0}%;background:${['#1784bf','#1ba765','#80c95d','#f5cb28','#ef442d'][i]}"></span></div><b>${bins[i]}</b></div>`);});
+}
+function correlation(x,y){if(x.length<2)return NaN;let mx=x.reduce((s,v)=>s+v,0)/x.length,my=y.reduce((s,v)=>s+v,0)/y.length;let n=0,dx=0,dy=0;for(let i=0;i<x.length;i++){n+=(x[i]-mx)*(y[i]-my);dx+=(x[i]-mx)**2;dy+=(y[i]-my)**2;}return dx&&dy?n/Math.sqrt(dx*dy):NaN;}
+function validVals(a,k){return a.map(r=>r[k]).filter(Number.isFinite);}
+function medianVals(v){if(!v.length)return NaN;const z=[...v].sort((a,b)=>a-b),m=Math.floor(z.length/2);return z.length%2?z[m]:(z[m-1]+z[m])/2;}
+function sdVals(v){if(v.length<2)return NaN;const m=v.reduce((s,x)=>s+x,0)/v.length;return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1));}
+function paired(a,k1,k2){return a.filter(r=>Number.isFinite(r[k1])&&Number.isFinite(r[k2]));}
+function strengthLabel(r){if(!Number.isFinite(r))return 'Tidak dapat dihitung';const v=Math.abs(r);return (r<0?'Negatif ':'Positif ')+(v<.2?'sangat lemah':v<.4?'lemah':v<.6?'sedang':v<.8?'kuat':'sangat kuat');}
+function solveLinear(A,b){const n=b.length,M=A.map((row,i)=>row.slice().concat(b[i]));for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(M[j][i])>Math.abs(M[p][i]))p=j;if(Math.abs(M[p][i])<1e-12)return null;[M[i],M[p]]=[M[p],M[i]];const d=M[i][i];for(let k=i;k<=n;k++)M[i][k]/=d;for(let j=0;j<n;j++)if(j!==i){const f=M[j][i];for(let k=i;k<=n;k++)M[j][k]-=f*M[i][k];}}return M.map(r=>r[n]);}
+function renderFullStats(a){
+ const vars=[['LST_C','LST (°C)'],['NDVI','NDVI'],['NDBI','NDBI']];
+ $('descStatsTable').innerHTML=vars.map(([k,label])=>{const v=validVals(a,k);return `<tr><td>${label}</td><td>${v.length}</td><td>${fmt(v.length?v.reduce((s,x)=>s+x,0)/v.length:NaN,3)}</td><td>${fmt(medianVals(v),3)}</td><td>${fmt(sdVals(v),3)}</td><td>${fmt(v.length?Math.min(...v):NaN,3)}</td><td>${fmt(v.length?Math.max(...v):NaN,3)}</td></tr>`}).join('');
+ const pairs=[['LST_C','NDVI'],['LST_C','NDBI'],['NDVI','NDBI']];
+ $('corrStatsTable').innerHTML=pairs.map(([x,y])=>{const z=paired(a,x,y),r=correlation(z.map(q=>q[x]),z.map(q=>q[y]));return `<tr><td>${x.replace('_C','')} ↔ ${y}</td><td>${z.length}</td><td>${fmt(r,4)}</td><td>${strengthLabel(r)}</td></tr>`}).join('');
+ const lv=validVals(a,'LST_C');
+ const meanL=lv.length?lv.reduce((s,x)=>s+x,0)/lv.length:NaN;
+ const medL=medianVals(lv), sdL=sdVals(lv);
+ const pairLN=paired(a,'LST_C','NDVI');
+ const rLN=correlation(pairLN.map(q=>q.LST_C),pairLN.map(q=>q.NDVI));
+ const terms=lv.slice(0,20).map(v=>fmt(v,2)).join(' + ')+(lv.length>20?' + …':'');
+ $('formulaExamples').innerHTML=`<p><b>Rata-rata LST:</b> x̄ = ΣLST / n = (${terms||'—'}) / ${lv.length} = <b>${fmt(meanL,3)} °C</b>.</p><p><b>Median LST:</b> nilai tengah setelah data diurutkan = <b>${fmt(medL,3)} °C</b>.</p><p><b>SD sampel LST:</b> s = √[Σ(LSTᵢ − x̄)² / (n − 1)] = <b>${fmt(sdL,3)} °C</b> (n = ${lv.length}).</p><p><b>Korelasi LST–NDVI:</b> dihitung dari ${pairLN.length} pasangan lengkap; r = <b>${fmt(rLN,4)}</b> (${strengthLabel(rLN)}).</p><p><small>Contoh penjumlahan rata-rata menampilkan maksimal 20 nilai pertama jika dataset panjang. Seluruh perhitungan memakai data numerik penuh, bukan angka yang dibulatkan.</small></p>`;
+
+ const z=a.filter(r=>Number.isFinite(r.LST_C)&&Number.isFinite(r.NDVI)&&Number.isFinite(r.NDBI));
+ if(z.length<4){$('regStatsSummary').innerHTML=`<p>Regresi belum dihitung: hanya ${z.length} baris lengkap. Diperlukan lebih banyak baris lengkap untuk model dengan dua prediktor.</p>`;return;}
+ const X=z.map(r=>[1,r.NDVI,r.NDBI]),y=z.map(r=>r.LST_C),XtX=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>X.reduce((sum,row)=>sum+row[i]*row[j],0))),Xty=Array.from({length:3},(_,i)=>X.reduce((sum,row,k)=>sum+row[i]*y[k],0)),b=solveLinear(XtX,Xty);
+ if(!b){$('regStatsSummary').innerHTML='<p>Regresi tidak dapat dihitung karena matriks prediktor singular (misalnya variabel tidak bervariasi).</p>';return;}
+ const mean=y.reduce((s,v)=>s+v,0)/y.length,SSE=y.reduce((s,v,i)=>s+(v-(b[0]+b[1]*z[i].NDVI+b[2]*z[i].NDBI))**2,0),SST=y.reduce((s,v)=>s+(v-mean)**2,0),r2=SST?1-SSE/SST:NaN;
+ $('regStatsSummary').innerHTML=`<p><b>N lengkap:</b> ${z.length} · <b>R²:</b> ${fmt(r2,4)}</p><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Koefisien</th></tr></thead><tbody><tr><td>β₀ (intersep)</td><td>${fmt(b[0],5)}</td></tr><tr><td>β₁ (NDVI)</td><td>${fmt(b[1],5)}</td></tr><tr><td>β₂ (NDBI)</td><td>${fmt(b[2],5)}</td></tr></tbody></table></div><p>Persamaan: LST_C = ${fmt(b[0],3)} + (${fmt(b[1],3)} × NDVI) + (${fmt(b[2],3)} × NDBI). R² adalah proporsi variasi LST yang dijelaskan model pada dataset ini; bukan bukti kausalitas.</p>`;
+}
+function update(){const a=filtered();$('kpiLST').textContent=fmt(avg(a,'LST_C'),1)+' °C';$('kpiNDVI').textContent=fmt(avg(a,'NDVI'),3);$('kpiNDBI').textContent=fmt(avg(a,'NDBI'),3);$('kpiCount').textContent=a.length.toLocaleString('id-ID');$('recordLabel').textContent=`${a.length.toLocaleString('id-ID')} titik analisis`;const top=a.filter(x=>Number.isFinite(x.LST_C)).sort((x,y)=>y.LST_C-x.LST_C).slice(0,5);$('topTable').innerHTML=top.length?top.map((x,i)=>`<tr><td>${i+1}</td><td>${x.latitude.toFixed(4)}, ${x.longitude.toFixed(4)}</td><td>${escapeHTML(x.wilayah)}</td><td class="hot">${fmt(x.LST_C,1)}</td></tr>`).join(''):'<tr><td colspan="4">Tidak ada nilai LST valid</td></tr>';
+const ranked=a.slice().sort((x,y)=>score(y,a)-score(x,a)).slice(0,20);$('priorityTable').innerHTML=ranked.map((x,i)=>{let s=score(x,a),label=s>=75?'Sangat tinggi':s>=50?'Tinggi':s>=25?'Sedang':'Rendah';return `<tr><td>${i+1}</td><td>${escapeHTML(x.wilayah)}</td><td>${x.latitude.toFixed(5)}, ${x.longitude.toFixed(5)}</td><td>${fmt(x.LST_C,2)}</td><td>${fmt(x.NDVI,3)}</td><td>${fmt(s,1)}</td><td>${label}</td></tr>`}).join('')||'<tr><td colspan="7">Belum ada record</td></tr>';
+const pcount=[0,0,0,0];a.forEach(x=>{let s=score(x,a);pcount[s>=75?0:s>=50?1:s>=25?2:3]++;});const colors=['#c9251b','#f18b25','#f0cc36','#59b76c'];$('priorityLegend').innerHTML=['Prioritas sangat tinggi','Prioritas tinggi','Prioritas sedang','Prioritas rendah'].map((l,i)=>`<div class="prirow"><i style="background:${colors[i]}"></i><span>${l}</span><b style="margin-left:auto">${pcount[i]}</b></div>`).join('');
+$('uhiSummary').innerHTML=`<p><b>Rata-rata LST:</b> ${fmt(avg(a,'LST_C'),2)} °C. <b>Nilai tertinggi:</b> ${top.length?fmt(top[0].LST_C,2)+' °C':'—'} ${top.length?'pada '+escapeHTML(top[0].wilayah):''}. Nilai ini merupakan suhu permukaan, bukan otomatis intensitas UHI.</p>`;
+$('greenSummary').innerHTML=`<p><b>Rata-rata NDVI:</b> ${fmt(avg(a,'NDVI'),3)}. <b>Rata-rata NDBI:</b> ${fmt(avg(a,'NDBI'),3)}. Estimasi luas area hijau belum ditampilkan karena data tabel titik saja tidak cukup untuk menghitung hektare secara sahih.</p>`;
+$('statsSummary').innerHTML=`<p>Record aktif: <b>${a.length}</b> • LST minimum–maksimum: <b>${fmt(Math.min(...a.map(x=>x.LST_C).filter(Number.isFinite)),2)}–${fmt(Math.max(...a.map(x=>x.LST_C).filter(Number.isFinite)),2)} °C</b> • Korelasi NDVI–LST: <b>${fmt(correlation(a.filter(x=>Number.isFinite(x.NDVI)&&Number.isFinite(x.LST_C)).map(x=>x.NDVI),a.filter(x=>Number.isFinite(x.NDVI)&&Number.isFinite(x.LST_C)).map(x=>x.LST_C)),3)}</b>.</p>`;
+renderFullStats(a);
+$('validationSummary').innerHTML=`<p>Record terbaca: <b>${records.length}</b>. Record dengan koordinat valid: <b>${records.filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude)).length}</b>. Nilai LST kosong: <b>${records.filter(x=>!Number.isFinite(x.LST_C)).length}</b>. Nilai NDVI kosong: <b>${records.filter(x=>!Number.isFinite(x.NDVI)).length}</b>. Nilai NDBI kosong: <b>${records.filter(x=>!Number.isFinite(x.NDBI)).length}</b>.</p>`;
+renderMap();makeCharts(a);updateLiveClock();}
+let liveMinuteTimer=null;function updateLiveClock(){const now=new Date();const stamp=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Pontianak',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);const el=$('liveClock');if(el)el.textContent='WIB '+stamp;const a=filtered();const hasUHI=a.some(x=>Number.isFinite(x.UHI_C));const key=hasUHI?'UHI_C':'LST_C';const vals=a.map(x=>x[key]).filter(Number.isFinite);if(!vals.length||!charts.trend)return;const observed=vals.reduce((sum,v)=>sum+v,0)/vals.length;const label=stamp.slice(0,5);const chart=charts.trend;if(!chart.data.labels.includes(label)){chart.data.labels.push(label);chart.data.datasets[0].data.push(Number(observed.toFixed(3)));if(chart.data.labels.length>12){chart.data.labels.shift();chart.data.datasets[0].data.shift();}}else{const ix=chart.data.labels.length-1;chart.data.datasets[0].data[ix]=Number(observed.toFixed(3));}chart.options.scales.x.title.text='Jam WIB (pembaruan tiap menit)';chart.update('none');}
+if(liveMinuteTimer)clearInterval(liveMinuteTimer);updateLiveClock();liveMinuteTimer=setInterval(updateLiveClock,60000);
+function switchSection(name){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='section-'+name));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===name));if(name==='dashboard'||name==='mapview')setTimeout(()=>map&&map.invalidateSize(),100);}
+
+// Initialize the demo dataset and analytics before optional UI handlers.
+datasets[0].records=demo.map(x=>({...x}));records=demo.map(x=>({...x}));refreshDatasetSelect();
+try { initMap(); } catch(err) { console.error('Map initialization failed:',err); }
+try { update(); setTimeout(()=>{try{renderMap();}catch(e){console.error('Hotspot redraw failed:',e);}},500); } catch(err) { console.error('Analytics initialization failed:',err); const el=$('validationSummary'); if(el) el.textContent='Analisis gagal dimulai: '+err.message; }
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-section]');if(b)switchSection(b.dataset.section)});document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>switchSection(b.dataset.goto)));
+$('layers').addEventListener('click',e=>{const b=e.target.closest('button[data-layer]');if(!b)return;currentLayer=b.dataset.layer;document.querySelectorAll('#layers button').forEach(x=>x.classList.toggle('active',x===b));renderMap();});
+let mainBasemapMode='imagery';
+$('mainTopoBtn').addEventListener('click',()=>{if(!map)return;
+  if(mainBasemapMode==='imagery'){map.removeLayer(mainImageryLayer);mainStreetLayer.addTo(map);mainBasemapMode='street';$('mainTopoBtn').textContent='Mode topografi';$('mainBasemapCaption').textContent='Peta jalan Esri';}
+  else if(mainBasemapMode==='street'){map.removeLayer(mainStreetLayer);mainTopoLayer.addTo(map);mainBasemapMode='topo';$('mainTopoBtn').textContent='Mode citra satelit';$('mainBasemapCaption').textContent='Peta topografi Esri';}
+  else{map.removeLayer(mainTopoLayer);mainImageryLayer.addTo(map);mainBasemapMode='imagery';$('mainTopoBtn').textContent='Mode peta jalan';$('mainBasemapCaption').textContent='Citra satelit Esri World Imagery';}
+});
+$('regionFilter').addEventListener('change',update);$('fitBtn').addEventListener('click',()=>{if(!map)return;const a=filtered();if(a.length)map.fitBounds(L.latLngBounds(a.map(x=>[x.latitude,x.longitude])).pad(.18));else map.setView(center,12);});
+function csvParse(text){let lines=[],row=[],field='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){q=!q;}else if(c===','&&!q){row.push(field);field='';}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(v=>v.trim()!==''))lines.push(row);row=[];field='';}else field+=c;}row.push(field);if(row.some(v=>v.trim()!==''))lines.push(row);if(lines.length<2)return[];const heads=lines[0].map(h=>h.trim());return lines.slice(1).map(r=>Object.fromEntries(heads.map((h,i)=>[h,r[i]??''])));}
+function parseGeoJSON(g){let feats=g.type==='FeatureCollection'?g.features:g.type==='Feature'?[g]:[];return feats.map((f,i)=>{const c=f.geometry?.coordinates;if(!c||f.geometry.type!=='Point')return null;return normalizeRecord({...f.properties,longitude:c[0],latitude:c[1]},i);}).filter(Boolean);}
+function isUsgsCatalog(rows){if(!rows.length)return false;const keys=Object.keys(rows[0]).map(normalizeKey);const hasScene=keys.some(k=>/landsat_product_identifier|entity_id|landsat_scene_id|scene_id|product_id/.test(k));const hasAcq=keys.some(k=>/acquisition_date|date_acquired|scene_start_time/.test(k));const hasPath=keys.some(k=>k==='wrs_path'||k==='path'||k==='wrs_row'||k==='row');const hasCoords=keys.some(k=>['latitude','lat','y'].includes(k))&&keys.some(k=>['longitude','lon','long','lng','x'].includes(k));return hasScene&&(hasAcq||hasPath)&&!hasCoords;}
+function showUsgsCatalog(rows,fileName){const get=(r,names)=>pick(r,names);$('usgsSceneSummary').textContent=`CSV katalog USGS: ${fileName}. Terbaca ${rows.length.toLocaleString('id-ID')} baris metadata. Metadata ini mengidentifikasi scene citra; untuk analisis LST/NDVI/NDBI, unduh produk Landsat Collection 2 Level-2 dan olah band/raster menjadi titik/grid terlebih dahulu.`;$('usgsSceneTable').innerHTML=rows.slice(0,100).map(r=>{const id=get(r,['Landsat Product Identifier','LANDSAT_PRODUCT_ID','Entity ID','scene_id','product_id'])??'—';const date=get(r,['Acquisition Date','DATE_ACQUIRED','acquisition_date','Scene Start Time'])??'—';const path=get(r,['WRS Path','Path','TARGET_WRS_PATH'])??'—';const row=get(r,['WRS Row','Row','TARGET_WRS_ROW'])??'—';const cloud=get(r,['Cloud Cover','CLOUD_COVER','cloud_cover'])??'—';return `<tr><td>${escapeHTML(id)}</td><td>${escapeHTML(date)}</td><td>${escapeHTML(path)} / ${escapeHTML(row)}</td><td>${escapeHTML(cloud)}</td></tr>`}).join('')||'<tr><td colspan="4">Tidak ada baris katalog.</td></tr>';}
+function refreshDatasetSelect(){const sel=$('datasetSelect');if(!sel)return;const active=sel.value;sel.innerHTML=datasets.map(d=>`<option value="${escapeHTML(d.id)}">${escapeHTML(d.name)} (${d.records.length.toLocaleString('id-ID')} record)</option>`).join('');if(datasets.some(d=>d.id===active))sel.value=active;}
+function activateDataset(id){const d=datasets.find(x=>x.id===id);if(!d)return;records=d.records.map(x=>({...x}));$('dataMode').textContent=id==='demo'?'CONTOH DATA':'DATA IMPOR';$('dateLabel').textContent=id==='demo'?'Data contoh':d.name;$('demoNotice').style.display=id==='demo'?'block':'none';$('regionFilter').value='all';update();if(map&&records.length){const pts=records.slice(0,1200).filter(x=>Number.isFinite(x.latitude)&&Number.isFinite(x.longitude));if(pts.length)map.fitBounds(L.latLngBounds(pts.map(x=>[x.latitude,x.longitude])).pad(.15));}}
+async function readTabularFile(file){
+ const lower=file.name.toLowerCase();
+ if(lower.endsWith('.xlsx')||lower.endsWith('.xls')){
+  if(!window.XLSX)throw new Error('Pembaca Excel belum termuat. Sambungkan internet lalu buka ulang aplikasi.');
+  const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array',cellDates:false});
+  if(!wb.SheetNames.length)throw new Error('Workbook Excel tidak memiliki sheet.');
+  const ws=wb.Sheets[wb.SheetNames[0]];const json=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
+  if(!json.length)throw new Error('Sheet pertama kosong atau tidak memiliki header.');
+  return json;
+ }
+ if(lower.endsWith('.csv'))return csvParse(await file.text());
+ throw new Error('Format bukan CSV atau Excel.');
+}
+$('fileInput').addEventListener('change',async e=>{const files=[...e.target.files];if(!files.length)return;let imported=0,errors=[],catalogs=0;for(const file of files){try{let parsed;if(/\.(csv|xlsx|xls)$/i.test(file.name)){const rows=await readTabularFile(file);if(file.name.toLowerCase().endsWith('.csv')&&isUsgsCatalog(rows)){showUsgsCatalog(rows,file.name);catalogs++;continue;}parsed=rows.map(normalizeRecord).filter(Boolean);}else parsed=parseGeoJSON(JSON.parse(await file.text()));if(!parsed.length)throw new Error('tidak ditemukan record dengan koordinat valid dan/atau variabel analitik. Periksa header dan sheet pertama.');datasetCounter++;const id='ds'+datasetCounter;datasets.push({id,name:`Dataset ${datasetCounter} — ${file.name}`,records:parsed});imported++;}catch(err){errors.push(`${file.name}: ${err.message}`);}}refreshDatasetSelect();if(imported){const latest=datasets[datasets.length-1];$('datasetSelect').value=latest.id;activateDataset(latest.id);$('importStatus').style.color='var(--green)';$('importStatus').textContent=`Berhasil membaca ${imported} dataset dari ${files.length} file terpilih. Dataset aktif: ${latest.name} (${latest.records.length.toLocaleString('id-ID')} record valid). CSV/Excel diproses dari sheet pertama; dataset tidak digabung otomatis.`;}else if(catalogs){$('importStatus').style.color='var(--green)';$('importStatus').textContent=`CSV katalog USGS terbaca (${catalogs} file). Katalog scene berisi metadata, bukan nilai piksel LST/NDVI/NDBI.`;}if(errors.length){$('importStatus').style.color='#bd3127';$('importStatus').textContent+=' Gagal: '+errors.join(' | ');}e.target.value='';});
+$('datasetSelect').addEventListener('change',e=>activateDataset(e.target.value));$('removeDataset').addEventListener('click',()=>{const id=$('datasetSelect').value;if(id==='demo'){alert('Dataset demo tidak dapat dihapus.');return;}datasets=datasets.filter(d=>d.id!==id);refreshDatasetSelect();$('datasetSelect').value='demo';activateDataset('demo');$('importStatus').textContent='Dataset dihapus dari sesi browser ini.';});
+// Keep all records for calculations, but cap rendered markers for responsiveness.
+const originalRenderMap=renderMap;renderMap=function(){if(!map||!markersLayer)return;markersLayer.clearLayers();if(clusterAreaLayer)clusterAreaLayer.clearLayers();if(miniPriorityLayer)miniPriorityLayer.clearLayers();const a=filtered(),limit=1200,shown=a.slice(0,limit);renderClusterAreas(shown);shown.forEach(x=>{const val=activeValue(x),c=valueColor(x);const marker=L.marker([x.latitude,x.longitude],{pane:'markerPane',icon:L.divIcon({className:'eap-hotspot-marker',html:'<span style="display:block;width:22px;height:22px;border:3px solid white;border-radius:50%;background:'+c+';box-shadow:0 1px 7px #0009"></span>',iconSize:[22,22],iconAnchor:[11,11]})});marker.bindPopup(`<b>${escapeHTML(x.wilayah)}</b>${x.wilayahEstimasi?' <small>(estimasi)</small>':''}<br>Koordinat: ${x.latitude.toFixed(5)}, ${x.longitude.toFixed(5)}<br>LST: ${fmt(x.LST_C,2)} °C<br>NDVI: ${fmt(x.NDVI,3)}<br>NDBI: ${fmt(x.NDBI,3)}<br>Skor prioritas demo: ${fmt(score(x,a),1)}<br>ID: ${escapeHTML(x.id)}<br>Tanggal: ${escapeHTML(x.date)}`);marker.addTo(markersLayer);if(miniPriorityLayer)L.marker([x.latitude,x.longitude],{pane:'markerPane',icon:L.divIcon({className:'eap-hotspot-marker',html:'<span style="display:block;width:22px;height:22px;border:3px solid white;border-radius:50%;background:'+c+';box-shadow:0 1px 7px #0009"></span>',iconSize:[22,22],iconAnchor:[11,11]})}).bindPopup(`${escapeHTML(x.wilayah)} • skor ${fmt(score(x,a),1)}`).addTo(miniPriorityLayer);});if(miniPriorityMap&&shown.length){if(shown.length>1)miniPriorityMap.fitBounds(L.latLngBounds(shown.map(x=>[x.latitude,x.longitude])).pad(.08));else miniPriorityMap.setView([shown[0].latitude,shown[0].longitude],12);} $('mapCaption').textContent=({LST_C:'Warna titik mengikuti LST (°C).',NDVI:'Warna titik mengikuti nilai NDVI.',NDBI:'Warna titik mengikuti nilai NDBI.',green:'Warna titik menunjukkan indikator area hijau berbasis NDVI.',priority:'Warna titik menunjukkan skor prioritas demo EDSS.'})[currentLayer]+` Cluster area ditampilkan untuk kelompok ≥2 titik dalam jarak 2,5 km. Klik titik/lingkaran untuk detail. Menampilkan ${shown.length.toLocaleString('id-ID')} dari ${a.length.toLocaleString('id-ID')} titik.`;};
+function downloadCSV(data,name){if(!data.length){alert('Tidak ada data untuk diekspor.');return;}const cols=['id','latitude','longitude','wilayah','date','LST_C','NDVI','NDBI'];const q=v=>{let s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};const content=[cols.join(','),...data.map(r=>cols.map(c=>q(r[c])).join(','))].join('\r\n');const blob=new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+
+function exportExcelRows(rows,filename,title='EAP–EDSS Data Aktif'){
+ if(!rows.length){alert('Tidak ada data untuk diekspor.');return;}
+ if(!window.XLSX){alert('Pustaka Excel belum termuat. Sambungkan internet lalu buka ulang aplikasi.');return;}
+ const keys=Object.keys(rows[0]).filter(k=>rows.some(r=>r[k]!==null&&r[k]!==undefined&&String(r[k]).trim()!==''));
+ const clean=rows.map(r=>{const o={};keys.forEach(k=>{const v=r[k];o[k]=(v===undefined||v===null||(typeof v==='number'&&!Number.isFinite(v)))?'':v;});return o;});
+ const ws=XLSX.utils.json_to_sheet(clean,{header:keys});
+ ws['!cols']=keys.map(k=>({wch:Math.min(32,Math.max(12,k.length+3))}));
+ if(ws['!ref'])ws['!autofilter']={ref:ws['!ref']};
+ const wb=XLSX.utils.book_new();
+ const sheetName=String(title||'Data').replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||'Data';
+ XLSX.utils.book_append_sheet(wb,ws,sheetName);
+ const meta=XLSX.utils.aoa_to_sheet([['Informasi','Nilai'],['Sumber','EAP–EDSS'],['Judul',title],['Jumlah record',rows.length],['Catatan','Kolom kosong seluruhnya dihilangkan. Periksa status dataset sebelum analisis.']]);
+ XLSX.utils.book_append_sheet(wb,meta,'Info');
+ filename=filename.replace(/\.(xls|xlsx|xml|csv)$/i,'')+'.xlsx';
+ XLSX.writeFile(wb,filename,{bookType:'xlsx',compression:true});
+}
+function exportRowsPDF(rows,title='EAP–EDSS Data Aktif'){
+ const allKeys=rows.length?Object.keys(rows[0]):['Info'];
+ const keys=allKeys.filter(k=>rows.some(r=>r[k]!==null && r[k]!==undefined && String(r[k]).trim()!==''));
+ const clean=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[–—−]/g,'-').replace(/[°]/g,' deg').replace(/[×]/g,'x')
+   .replace(/[^\x20-\x7E]/g,'?');
+ const escPDF=t=>clean(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const fmt=(v,k)=>{
+   if(typeof v==='number' && Number.isFinite(v)){
+     const digits=/Skor_demo/i.test(k)?1:/latitude|longitude/i.test(k)?6:/LST_C/i.test(k)?2:/NDVI|NDBI/i.test(k)?3:3;
+     return v.toFixed(digits);
+   }
+   return String(v??'');
+ };
+ const pageW=842,pageH=595,margin=28,usableW=pageW-2*margin;
+ const widths=keys.map(k=>Math.max(48,Math.min(130,k.length*5+18)));
+ const total=widths.reduce((a,b)=>a+b,0);
+ const scaled=widths.map(w=>w*usableW/total);
+ const rowH=22, top=pageH-64, bottom=34;
+ const rowsPerPage=Math.max(1,Math.floor((top-bottom-26)/rowH));
+ const chunks=[];
+ for(let i=0;i<rows.length;i+=rowsPerPage)chunks.push(rows.slice(i,i+rowsPerPage));
+ if(!chunks.length)chunks.push([]);
+ const objects=[];
+ const addObj=x=>{objects.push(x);return objects.length;};
+ const catalogId=addObj(''); const pagesId=addObj('');
+ const fontId=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+ const pageIds=[];
+ function textCmd(x,y,size,text,color='0.12 0.20 0.22'){
+   return `${color} rg BT /F1 ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${escPDF(text)}) Tj ET\n`;
+ }
+ chunks.forEach((chunk,pi)=>{
+   let c=''; c+=textCmd(margin,pageH-30,16,title,'0.02 0.23 0.22');
+   c+=textCmd(margin,pageH-46,8,`Records: ${rows.length} | EAP-EDSS export | Page ${pi+1}/${chunks.length}`,'0.30 0.38 0.39');
+   let y=top;
+   c+=`0.03 0.50 0.44 rg ${margin} ${y-rowH+5} ${usableW} ${rowH} re f\n`;
+   let x=margin;
+   keys.forEach((k,j)=>{c+=textCmd(x+5,y-10,8,k,'1 1 1');x+=scaled[j];});
+   y-=rowH;
+   chunk.forEach((r,ri)=>{
+     if(ri%2===1)c+=`0.95 0.97 0.96 rg ${margin} ${y-rowH+5} ${usableW} ${rowH} re f\n`;
+     c+=`0.78 0.84 0.82 RG 0.5 w ${margin} ${y-rowH+5} m ${margin+usableW} ${y-rowH+5} l S\n`;
+     x=margin;
+     keys.forEach((k,j)=>{
+       let val=clean(fmt(r[k],k));
+       const maxChars=Math.max(6,Math.floor((scaled[j]-8)/4.2));
+       if(val.length>maxChars)val=val.slice(0,maxChars-1)+'~';
+       c+=textCmd(x+5,y-10,8,val);
+       x+=scaled[j];
+     });
+     y-=rowH;
+   });
+   c+=textCmd(margin,18,7,'Check source and dataset status before reporting.','0.35 0.40 0.41');
+   const stream=`<< /Length ${c.length} >>\nstream\n${c}endstream`;
+   const contentId=addObj(stream);
+   const pageId=addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+   pageIds.push(pageId);
+ });
+ objects[catalogId-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+ objects[pagesId-1]=`<< /Type /Pages /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+ let pdf='%PDF-1.4\n%âãÏÓ\n', offsets=[0];
+ objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${obj}\nendobj\n`;});
+ const xref=pdf.length;pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+ for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+=`trailer\n<< /Size ${objects.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ const bytes=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i)&255;
+ const blob=new Blob([bytes],{type:'application/pdf'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=(title.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'eap_edss')+'.pdf';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function priorityExportRows(){
+ const a=filtered();
+ return a.filter(x=>Number.isFinite(x.LST_C)).map(x=>({Peringkat:a.filter(y=>Number.isFinite(y.LST_C)).sort((u,v)=>score(v,a)-score(u,a)).findIndex(y=>y.id===x.id)+1,Wilayah:x.wilayah,Latitude:x.latitude,Longitude:x.longitude,LST_C:x.LST_C,NDVI:x.NDVI,NDBI:x.NDBI,Skor_demo:Number(Math.max(0,Math.min(100,score(x,a))).toFixed(1)),Interpretasi:score(x,a)>=70?'Sangat tinggi':score(x,a)>=50?'Tinggi':score(x,a)>=25?'Sedang':'Rendah'})).sort((x,y)=>x.Peringkat-y.Peringkat);
+}
+$('exportExcel').addEventListener('click',()=>exportExcelRows(records,'eap_edss_data_aktif.xls'));
+$('exportPDF').addEventListener('click',()=>exportRowsPDF(records,'EAP–EDSS Dataset Aktif'));
+$('exportPriorityCSV').addEventListener('click',()=>downloadCSV(priorityExportRows(),'eap_edss_prioritas.csv'));
+$('exportPriorityExcel').addEventListener('click',()=>exportExcelRows(priorityExportRows(),'eap_edss_prioritas.xls','Tabel Prioritas EDSS'));
+$('exportPriorityPDF').addEventListener('click',()=>exportRowsPDF(priorityExportRows(),'Tabel Prioritas EDSS'));
+
+$('exportAll').addEventListener('click',()=>downloadCSV(records,'eap_edss_data_aktif.csv'));$('exportTop').addEventListener('click',()=>downloadCSV(filtered().filter(x=>Number.isFinite(x.LST_C)).sort((a,b)=>b.LST_C-a.LST_C).slice(0,5),'eap_edss_titik_suhu_tertinggi.csv'));$('sampleBtn').addEventListener('click',()=>{activateDataset('demo');$('datasetSelect').value='demo';$('importStatus').textContent='Dataset demo dimuat ulang.';$('importStatus').style.color='var(--green)';});
+
+// EAP-EDSS Spatial Decision module: DEM–Rewetting + Urban Planning.
+const decisionDemData={"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "C07", "score": 1.0, "zone": "Sangat Tinggi", "color": "#e53935", "description": "Score 1.000 - Sangat Tinggi"}, "geometry": {"type": "Point", "coordinates": [109.36, -0.3]}}, {"type": "Feature", "properties": {"name": "C03", "score": 0.856, "zone": "Sangat Tinggi", "color": "#e53935", "description": "Score 0.856 - Sangat Tinggi"}, "geometry": {"type": "Point", "coordinates": [109.42, -0.15]}}, {"type": "Feature", "properties": {"name": "C09", "score": 0.698, "zone": "Tinggi", "color": "#fb8c00", "description": "Score 0.698 - Tinggi"}, "geometry": {"type": "Point", "coordinates": [109.28, -0.36]}}, {"type": "Feature", "properties": {"name": "C05", "score": 0.696, "zone": "Tinggi", "color": "#fb8c00", "description": "Score 0.696 - Tinggi"}, "geometry": {"type": "Point", "coordinates": [109.48, -0.22]}}, {"type": "Feature", "properties": {"name": "C01", "score": 0.578, "zone": "Sedang", "color": "#fdd835", "description": "Score 0.578 - Sedang"}, "geometry": {"type": "Point", "coordinates": [109.2, -0.18]}}, {"type": "Feature", "properties": {"name": "C08", "score": 0.436, "zone": "Sedang", "color": "#fdd835", "description": "Score 0.436 - Sedang"}, "geometry": {"type": "Point", "coordinates": [109.12, -0.27]}}, {"type": "Feature", "properties": {"name": "C02", "score": 0.318, "zone": "Rendah", "color": "#43a047", "description": "Score 0.318 - Rendah"}, "geometry": {"type": "Point", "coordinates": [109.28, -0.08]}}, {"type": "Feature", "properties": {"name": "C06", "score": 0.219, "zone": "Rendah", "color": "#43a047", "description": "Score 0.219 - Rendah"}, "geometry": {"type": "Point", "coordinates": [109.56, -0.12]}}, {"type": "Feature", "properties": {"name": "C10", "score": 0.096, "zone": "Rendah", "color": "#43a047", "description": "Score 0.096 - Sangat Rendah"}, "geometry": {"type": "Point", "coordinates": [109.48, -0.4]}}, {"type": "Feature", "properties": {"name": "C04", "score": 0.0, "zone": "Rendah", "color": "#43a047", "description": "Score 0.000 - Sangat Rendah"}, "geometry": {"type": "Point", "coordinates": [109.15, -0.02]}}]};
+let decisionMap=null,decisionRoad=null,decisionSat=null,decisionDemLayer=null,decisionUrbanLayer=null,decisionMode='dem',decisionMapReady=false,decisionUrbanRows=[];
+const decisionColors={red:'#e53935',orange:'#fb8c00',yellow:'#fdd835',green:'#43a047'};
+function decisionClass(s){return s>=.8?{name:'Merah · Sangat tinggi',color:decisionColors.red,action:'Prioritaskan ruang terbuka hijau, peneduh jalan, cool roof, dan koridor hijau.'}:s>=.6?{name:'Oranye · Tinggi',color:decisionColors.orange,action:'Kendalikan pertambahan area terbangun dan pertahankan vegetasi.'}:s>=.4?{name:'Kuning · Sedang',color:decisionColors.yellow,action:'Tambah taman lingkungan, jalur hijau, dan tutupan vegetasi.'}:{name:'Hijau · Rendah',color:decisionColors.green,action:'Pertahankan vegetasi, area resapan, dan koridor ekologis.'};}
+function decisionIcon(color,label){return L.divIcon({className:'',html:`<div style="width:22px;height:22px;border-radius:50%;background:${color};border:2px solid white;box-shadow:0 1px 5px #102030;display:grid;place-items:center;color:#172a31;font-size:8px;font-weight:800">${label}</div>`,iconSize:[22,22],iconAnchor:[11,11]});}
+function initDecisionMap(){if(decisionMapReady||!window.L)return;decisionMap=L.map('decisionMap',{preferCanvas:true}).setView([-0.2,109.35],9);decisionRoad=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri — World Street Map'}).addTo(decisionMap);decisionSat=L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'});decisionDemLayer=L.layerGroup().addTo(decisionMap);decisionUrbanLayer=L.layerGroup();decisionMapReady=true;renderDecisionDem();setTimeout(()=>decisionMap.invalidateSize(),200);}
+function renderDecisionDem(){if(!decisionMapReady)return;decisionDemLayer.clearLayers();const radius=Number($('decisionDemRadius').value)*1000;
+ decisionDemData.features.forEach(f=>{const p=f.properties,[lon,lat]=f.geometry.coordinates,cl=decisionClass(Number(p.score));L.marker([lat,lon],{icon:decisionIcon(cl.color,p.name)}).bindPopup(`<b>${escapeHTML(p.name)}</b><br>Skor KML: ${Number(p.score).toFixed(3)}<br>Zona tampilan: ${cl.name}<br>Koordinat: ${lat.toFixed(5)}, ${lon.toFixed(5)}`).addTo(decisionDemLayer);L.circle([lat,lon],{radius,color:cl.color,weight:2,fillColor:cl.color,fillOpacity:.10}).bindPopup(`<b>Buffer ${escapeHTML(p.name)}</b><br>Radius ${(radius/1000).toFixed(1)} km<br>Buffer jarak, bukan catchment hidrologis.`).addTo(decisionDemLayer);});
+ const sorted=[...decisionDemData.features].sort((a,b)=>b.properties.score-a.properties.score);$('demCandidateList').innerHTML='<table><thead><tr><th>Kandidat</th><th>Skor</th><th>Zona</th></tr></thead><tbody>'+sorted.map(f=>{const c=decisionClass(f.properties.score);return `<tr data-dem-name="${escapeHTML(f.properties.name)}" style="cursor:pointer"><td><b>${escapeHTML(f.properties.name)}</b></td><td>${Number(f.properties.score).toFixed(3)}</td><td><span class="pill" style="background:${c.color};color:#18252a">${c.name.split(' · ')[0]}</span></td></tr>`}).join('')+'</tbody></table>';
+ $('demCandidateList').querySelectorAll('tr[data-dem-name]').forEach(tr=>tr.onclick=()=>{const f=decisionDemData.features.find(x=>x.properties.name===tr.dataset.demName);if(f){const [lon,lat]=f.geometry.coordinates;decisionMap.setView([lat,lon],13);}});
+ $('demCount').textContent=decisionDemData.features.length;$('decisionMapTitle').textContent='Kandidat DEM–Rewetting dan buffer';$('decisionMapCaption').textContent=`${decisionDemData.features.length} titik kandidat • buffer ${radius/1000} km • lingkaran boleh beririsan.`;const b=L.latLngBounds(decisionDemData.features.map(f=>[f.geometry.coordinates[1],f.geometry.coordinates[0]]));if(b.isValid())decisionMap.fitBounds(b.pad(.18));}
+function parseDecisionCSV(text){const rows=csvParse(text);if(!rows.length)throw Error('CSV kosong atau formatnya tidak terbaca.');return rows.map((raw,i)=>{const lat=num(pick(raw,['latitude','lat','y'])),lon=num(pick(raw,['longitude','lon','lng','long','x']));if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;const get=names=>{const v=num(pick(raw,names));return Number.isFinite(v)?v:NaN;};return {name:String(pick(raw,['name','id','site','lokasi'])||`Urban-${i+1}`),lat,lon,lst:get(['LST_C','LST','temperature_c','land_surface_temperature']),ndvi:get(['NDVI']),ndbi:get(['NDBI'])};}).filter(Boolean);}
+function analyzeDecisionUrban(rows){const ranges={};['lst','ndvi','ndbi'].forEach(k=>{const a=rows.map(r=>r[k]).filter(Number.isFinite);ranges[k]={min:a.length?Math.min(...a):0,max:a.length?Math.max(...a):0,has:a.length>0};});rows.forEach(r=>{let s=0,n=0;if(Number.isFinite(r.lst)){s+=(ranges.lst.max===ranges.lst.min?0:(r.lst-ranges.lst.min)/(ranges.lst.max-ranges.lst.min));n++;}if(Number.isFinite(r.ndvi)){s+=(ranges.ndvi.max===ranges.ndvi.min?0:1-(r.ndvi-ranges.ndvi.min)/(ranges.ndvi.max-ranges.ndvi.min));n++;}if(Number.isFinite(r.ndbi)){s+=(ranges.ndbi.max===ranges.ndbi.min?0:(r.ndbi-ranges.ndbi.min)/(ranges.ndbi.max-ranges.ndbi.min));n++;}r.score=n?s/n:NaN;r.class=n?decisionClass(r.score):{name:'Belum dinilai',color:'#87969b',action:'Tambahkan LST, NDVI atau NDBI untuk analisis.'};});return rows;}
+function renderDecisionUrban(){if(!decisionMapReady)return;decisionUrbanLayer.clearLayers();const radius=Number($('decisionUrbanRadius').value);decisionUrbanRows.forEach(r=>{L.circleMarker([r.lat,r.lon],{radius:6,color:'#fff',weight:1.5,fillColor:r.class.color,fillOpacity:.95}).bindPopup(`<b>${escapeHTML(r.name)}</b><br>Zona: ${r.class.name}<br>Skor relatif: ${Number.isFinite(r.score)?r.score.toFixed(3):'—'}<br>LST: ${Number.isFinite(r.lst)?r.lst.toFixed(2)+' °C':'—'}<br>NDVI: ${Number.isFinite(r.ndvi)?r.ndvi.toFixed(3):'—'}<br>NDBI: ${Number.isFinite(r.ndbi)?r.ndbi.toFixed(3):'—'}<br><b>Rekomendasi:</b> ${r.class.action}`).addTo(decisionUrbanLayer);L.circle([r.lat,r.lon],{radius,color:r.class.color,weight:1.5,fillColor:r.class.color,fillOpacity:.08}).bindPopup(`<b>Buffer rekomendasi ${escapeHTML(r.name)}</b><br>Radius ${radius} m<br>${r.class.action}`).addTo(decisionUrbanLayer);});
+ const valid=decisionUrbanRows.filter(r=>Number.isFinite(r.score)),high=valid.filter(r=>r.score>=.6).length;$('decisionUrbanCount').textContent=decisionUrbanRows.length.toLocaleString('id-ID');$('decisionUrbanHigh').textContent=high.toLocaleString('id-ID');const indicators=['lst','ndvi','ndbi'].filter(k=>decisionUrbanRows.some(r=>Number.isFinite(r[k]))).map(k=>k.toUpperCase());$('decisionUrbanSummary').textContent=indicators.length?`Indikator tersedia: ${indicators.join(', ')}. Skor relatif min–maks dengan bobot sama untuk indikator yang tersedia. Rekomendasi bersifat awal, bukan zonasi resmi RTRW/RDTR.`:'Koordinat terbaca, tetapi indikator LST/NDVI/NDBI tidak ditemukan; lokasi belum dapat diklasifikasikan.';
+ const sorted=[...decisionUrbanRows].sort((a,b)=>(Number.isFinite(b.score)?b.score:-1)-(Number.isFinite(a.score)?a.score:-1)).slice(0,300);$('decisionUrbanList').innerHTML='<table><thead><tr><th>Lokasi</th><th>Skor</th><th>Zona & rekomendasi</th></tr></thead><tbody>'+sorted.map(r=>`<tr data-urban-name="${escapeHTML(r.name)}" style="cursor:pointer"><td>${escapeHTML(r.name)}</td><td>${Number.isFinite(r.score)?r.score.toFixed(3):'—'}</td><td><span class="pill" style="background:${r.class.color};color:#172a31">${r.class.name}</span><br><small>${r.class.action}</small></td></tr>`).join('')+'</tbody></table>';$('decisionUrbanList').querySelectorAll('tr[data-urban-name]').forEach(tr=>tr.onclick=()=>{const r=decisionUrbanRows.find(x=>x.name===tr.dataset.urbanName);if(r)decisionMap.setView([r.lat,r.lon],14);});$('decisionMapTitle').textContent='Rekomendasi tata ruang berbasis indikator';$('decisionMapCaption').textContent=`${decisionUrbanRows.length.toLocaleString('id-ID')} titik urban • radius buffer ${radius} m.`;if(decisionUrbanRows.length){const b=L.latLngBounds(decisionUrbanRows.map(r=>[r.lat,r.lon]));if(b.isValid())decisionMap.fitBounds(b.pad(.15));}}
+function setDecisionMode(mode){decisionMode=mode;document.querySelectorAll('#decisionTabs button').forEach(b=>b.classList.toggle('active',b.dataset.decision===mode));$('demPanel').style.display=mode==='dem'?'block':'none';$('urbanPanel').style.display=mode==='urban'?'block':'none';if(decisionMapReady){decisionMap.removeLayer(decisionDemLayer);decisionMap.removeLayer(decisionUrbanLayer);if(mode==='dem'){decisionMap.addLayer(decisionDemLayer);renderDecisionDem();}else{decisionMap.addLayer(decisionUrbanLayer);renderDecisionUrban();}}setTimeout(()=>decisionMap&&decisionMap.invalidateSize(),100);}
+$('decisionTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-decision]');if(b)setDecisionMode(b.dataset.decision);});
+$('decisionDemRadius').addEventListener('input',e=>{$('decisionDemRadiusLabel').textContent=`Radius ${e.target.value} km; lingkaran dapat beririsan.`;if(decisionMapReady&&decisionMode==='dem')renderDecisionDem();});
+$('decisionUrbanRadius').addEventListener('input',e=>{$('decisionUrbanRadiusLabel').textContent=`Radius ${e.target.value} m.`;if(decisionMapReady&&decisionMode==='urban')renderDecisionUrban();});
+$('decisionFit').addEventListener('click',()=>{if(!decisionMapReady)return;const pts=decisionMode==='dem'?decisionDemData.features.map(f=>[f.geometry.coordinates[1],f.geometry.coordinates[0]]):decisionUrbanRows.map(r=>[r.lat,r.lon]);if(pts.length){const b=L.latLngBounds(pts);if(b.isValid())decisionMap.fitBounds(b.pad(.15));}});
+$('decisionSatellite').addEventListener('click',()=>{if(!decisionMapReady)return;if(decisionMap.hasLayer(decisionRoad)){decisionMap.removeLayer(decisionRoad);decisionSat.addTo(decisionMap);$('decisionSatellite').textContent='Peta jalan';}else{decisionMap.removeLayer(decisionSat);decisionRoad.addTo(decisionMap);$('decisionSatellite').textContent='Citra satelit';}});
+$('decisionUrbanFile').accept='.csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel';$('decisionUrbanFile').previousElementSibling.textContent='Impor CSV atau Excel lingkungan';$('decisionUrbanFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const rows=await readTabularFile(f);const csv=rows.map((raw,i)=>{const lat=num(pick(raw,['latitude','lat','y'])),lon=num(pick(raw,['longitude','lon','lng','long','x']));if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;const get=names=>{const v=num(pick(raw,names));return Number.isFinite(v)?v:NaN;};return {name:String(pick(raw,['name','id','site','lokasi','wilayah'])||`Urban-${i+1}`),lat,lon,lst:get(['LST_C','LST','temperature_c','land_surface_temperature']),ndvi:get(['NDVI']),ndbi:get(['NDBI'])};}).filter(Boolean);if(!csv.length)throw Error('Tidak ada koordinat valid pada file/sheet pertama.');decisionUrbanRows=analyzeDecisionUrban(csv);setDecisionMode('urban');renderDecisionUrban();$('decisionUrbanSummary').textContent=`Berhasil membaca ${csv.length.toLocaleString('id-ID')} record dari ${f.name}.`;}catch(err){alert('File urban gagal diproses: '+err.message);}e.target.value='';});
+$('decisionTemplate').addEventListener('click',()=>{const csv='name,latitude,longitude,LST_C,NDVI,NDBI\nContohLokasi,-0.02,109.34,34.5,0.21,0.38\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Template_Urban_Planning_EAP_EDSS.csv';a.click();URL.revokeObjectURL(a.href);});
+$('decisionClear').addEventListener('click',()=>{decisionUrbanRows=[];if(decisionMapReady)decisionUrbanLayer.clearLayers();$('decisionUrbanCount').textContent='0';$('decisionUrbanHigh').textContent='0';$('decisionUrbanList').innerHTML='';$('decisionUrbanSummary').textContent='Belum ada data urban. Impor CSV untuk membuat rekomendasi awal.';});
+const oldSwitchSection=switchSection;switchSection=function(name){oldSwitchSection(name);if(name==='decision'){initDecisionMap();setTimeout(()=>decisionMap&&decisionMap.invalidateSize(),160);}};
+$('downloadLandsatTemplate').addEventListener('click',()=>{const csv='id,date,latitude,longitude,LST_C,NDVI,NDBI,wilayah\\nPNT-001,2025-07-15,-0.0263,109.3425,34.2,0.31,0.22,Pontianak Kota\\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='Template_CSV_Landsat_EAP_EDSS.csv';a.click();URL.revokeObjectURL(a.href);});
+
+
+
+})();
+</script>
+</body></html>
